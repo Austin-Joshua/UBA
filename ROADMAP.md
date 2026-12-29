@@ -1,6 +1,8 @@
 # Roadmap — UBA RIT Website
 
-1. **Run & Deploy Firestore Rules**
+1. **Visual Browser Spot-Check & Push Approval**
+   - Visually inspect Desktop (1440×900), Tablet (768×1024), and Mobile (390×844) in both Light & Dark modes across all public routes and approve pushing `e04ef50`, `e256af9`, and Phase 3.2 commit to `origin/main`.
+2. **Run & Deploy Firestore Rules**
    - Execute Firestore Emulator Suite tests against `firestore.rules` and deploy via `firebase deploy --only firestore:rules,firestore:indexes` after review.
 2. **Optional Spam / Signing Hardening**
    - Enable Firebase App Check for public team-registration creates.

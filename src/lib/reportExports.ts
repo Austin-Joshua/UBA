@@ -147,10 +147,9 @@ export async function exportReportPDF(
 ) {
   if (!rows.length) return null;
 
-  const [{ jsPDF }, ubaLogo, ritLogo] = await Promise.all([
+  const [{ jsPDF }, ubaLogo] = await Promise.all([
     import('jspdf'),
     loadLogoImageDataUrl('/logos/uba-logo.png'),
-    loadLogoImageDataUrl('/logos/rit-logo.png'),
   ]);
   const headers = Object.keys(rows[0]);
   const orientation = headers.length > 6 ? 'landscape' : 'portrait';
@@ -184,7 +183,7 @@ export async function exportReportPDF(
   const cellPadY = 1.9;
 
   const drawFirstPageHeader = (): number => {
-    // Printable UBA Forest & Cream Heritage header (UBA seal before RIT crest)
+    // Printable UBA Forest & Cream Heritage header (UBA seal primary)
     doc.setFillColor(245, 235, 213); // #F5EBD5 Cream
     doc.rect(marginX, topMargin, printableWidth, 24, 'F');
     doc.setDrawColor(216, 208, 188); // #D8D0BC Stone border
@@ -199,12 +198,6 @@ export async function exportReportPDF(
       const logoH = 14;
       const logoW = Math.min(18, Math.max(12, logoH * ubaLogo.ratio));
       doc.addImage(ubaLogo.dataUrl, 'PNG', textLeftX, topMargin + 5, logoW, logoH);
-      textLeftX += logoW + 3;
-    }
-    if (ritLogo) {
-      const logoH = 12;
-      const logoW = Math.min(26, Math.max(14, logoH * ritLogo.ratio));
-      doc.addImage(ritLogo.dataUrl, 'PNG', textLeftX, topMargin + 6, logoW, logoH);
       textLeftX += logoW + 4.5;
     }
 
