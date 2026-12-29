@@ -2,7 +2,7 @@ import { useRef, type PointerEvent, type MouseEvent } from 'react';
 import BrandLogos from '../ui/BrandLogos';
 
 /**
- * Hidden Admin Discovery Trigger (Infinitus pattern):
+ * Hidden Admin Discovery Trigger:
  * - 5 rapid taps within 2000ms OR a 1500ms press-and-hold on the footer emblem
  *   opens the private UBA Admin Gate modal.
  * - Normal single tap does nothing visible to public visitors.

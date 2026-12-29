@@ -90,7 +90,7 @@ export default function GalleryPage() {
         </div>
       </main>
 
-      {/* Lightbox Modal (Infinitus style) */}
+      {/* Lightbox Modal */}
       <AnimatePresence>
         {selected && (
           <div

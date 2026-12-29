@@ -32,7 +32,7 @@ export default function TeamPage() {
       />
 
       <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 space-y-10">
-        {/* Filter Pill Strip (Infinitus TeamBrowser style) */}
+        {/* Filter Pill Strip */}
         <div className="flex flex-wrap items-center gap-2">
           {GROUPS.map((group) => {
             const active = selectedGroup === group;

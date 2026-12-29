@@ -8,7 +8,7 @@ interface PageHeaderProps {
 }
 
 /**
- * Infinitus-inspired internal page hero header styled in UBA Forest Heritage palette.
+ * Reusable internal page hero header styled in UBA Living Roots palette.
  */
 export default function PageHeader({ eyebrow, title, description }: PageHeaderProps) {
   return (

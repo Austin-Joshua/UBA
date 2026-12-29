@@ -684,77 +684,116 @@ export default function EventsPage() {
                 {/* Additional Members (1 to 3 => total 2 to 4) */}
                 <div className="space-y-4">
                   {members.map((member, idx) => (
-                    <div
+                    <fieldset
                       key={idx}
                       className="rounded-2xl bg-cream border border-stone p-5 space-y-4"
                     >
-                      <div className="flex items-center justify-between">
-                        <h3 className="font-display text-base font-bold uppercase text-forest">
+                      <div className="flex items-center justify-between w-full">
+                        <legend className="font-display text-base font-bold uppercase text-forest float-left">
                           Member {idx + 2} {idx === 0 ? '*' : '(Optional)'}
-                        </h3>
+                        </legend>
                         {members.length > 1 && (
                           <button
                             type="button"
                             onClick={() => removeMember(idx)}
-                            className="inline-flex items-center gap-1 text-xs font-semibold text-terracotta-dark hover:underline"
+                            className="inline-flex items-center gap-1 text-xs font-semibold text-terracotta-dark hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold rounded"
                           >
                             <Trash className="w-3.5 h-3.5" />
                             Remove
                           </button>
                         )}
                       </div>
-                      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-                        <input
-                          type="text"
-                          required
-                          placeholder="Full Name *"
-                          value={member.name}
-                          onChange={(e) => updateMember(idx, { name: e.target.value })}
-                          className="rounded-xl border border-stone-dark bg-white px-3.5 py-2 text-sm text-charcoal focus:outline-none focus:ring-2 focus:ring-gold"
-                        />
-                        <input
-                          type="email"
-                          required
-                          placeholder="Email Address *"
-                          value={member.email}
-                          onChange={(e) => updateMember(idx, { email: e.target.value })}
-                          className="rounded-xl border border-stone-dark bg-white px-3.5 py-2 text-sm text-charcoal focus:outline-none focus:ring-2 focus:ring-gold"
-                        />
-                        <input
-                          type="tel"
-                          required
-                          placeholder="Phone Number *"
-                          value={member.phone}
-                          onChange={(e) => updateMember(idx, { phone: e.target.value })}
-                          className="rounded-xl border border-stone-dark bg-white px-3.5 py-2 text-sm text-charcoal focus:outline-none focus:ring-2 focus:ring-gold"
-                        />
-                        <input
-                          type="text"
-                          placeholder="Register / Roll No."
-                          value={member.rollNumber}
-                          onChange={(e) => updateMember(idx, { rollNumber: e.target.value })}
-                          className="rounded-xl border border-stone-dark bg-white px-3.5 py-2 text-sm text-charcoal focus:outline-none focus:ring-2 focus:ring-gold"
-                        />
-                        <select
-                          value={member.department}
-                          onChange={(e) => updateMember(idx, { department: e.target.value })}
-                          className="rounded-xl border border-stone-dark bg-white px-3.5 py-2 text-sm text-charcoal focus:outline-none focus:ring-2 focus:ring-gold"
-                        >
-                          {DEPARTMENTS.map((d) => (
-                            <option key={d} value={d}>{d}</option>
-                          ))}
-                        </select>
-                        <select
-                          value={member.year}
-                          onChange={(e) => updateMember(idx, { year: e.target.value })}
-                          className="rounded-xl border border-stone-dark bg-white px-3.5 py-2 text-sm text-charcoal focus:outline-none focus:ring-2 focus:ring-gold"
-                        >
-                          {YEARS.map((y) => (
-                            <option key={y} value={y}>{y}</option>
-                          ))}
-                        </select>
+                      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+                        <div className="space-y-1">
+                          <label htmlFor={`member-${idx}-name`} className="block text-[11px] font-semibold uppercase tracking-wider text-charcoal-muted">
+                            Full Name *
+                          </label>
+                          <input
+                            id={`member-${idx}-name`}
+                            type="text"
+                            required
+                            autoComplete="name"
+                            placeholder="Enter full name"
+                            value={member.name}
+                            onChange={(e) => updateMember(idx, { name: e.target.value })}
+                            className="w-full min-h-[42px] rounded-xl border border-stone-dark bg-white px-3.5 py-2 text-sm text-charcoal focus:outline-none focus:ring-2 focus:ring-gold"
+                          />
+                        </div>
+                        <div className="space-y-1">
+                          <label htmlFor={`member-${idx}-email`} className="block text-[11px] font-semibold uppercase tracking-wider text-charcoal-muted">
+                            Email Address *
+                          </label>
+                          <input
+                            id={`member-${idx}-email`}
+                            type="email"
+                            required
+                            autoComplete="email"
+                            placeholder="name@ritchennai.edu.in"
+                            value={member.email}
+                            onChange={(e) => updateMember(idx, { email: e.target.value })}
+                            className="w-full min-h-[42px] rounded-xl border border-stone-dark bg-white px-3.5 py-2 text-sm text-charcoal focus:outline-none focus:ring-2 focus:ring-gold"
+                          />
+                        </div>
+                        <div className="space-y-1">
+                          <label htmlFor={`member-${idx}-phone`} className="block text-[11px] font-semibold uppercase tracking-wider text-charcoal-muted">
+                            Phone Number *
+                          </label>
+                          <input
+                            id={`member-${idx}-phone`}
+                            type="tel"
+                            required
+                            autoComplete="tel"
+                            placeholder="+91 XXXXX XXXXX"
+                            value={member.phone}
+                            onChange={(e) => updateMember(idx, { phone: e.target.value })}
+                            className="w-full min-h-[42px] rounded-xl border border-stone-dark bg-white px-3.5 py-2 text-sm text-charcoal focus:outline-none focus:ring-2 focus:ring-gold"
+                          />
+                        </div>
+                        <div className="space-y-1">
+                          <label htmlFor={`member-${idx}-roll`} className="block text-[11px] font-semibold uppercase tracking-wider text-charcoal-muted">
+                            Register / Roll No.
+                          </label>
+                          <input
+                            id={`member-${idx}-roll`}
+                            type="text"
+                            placeholder="Optional"
+                            value={member.rollNumber}
+                            onChange={(e) => updateMember(idx, { rollNumber: e.target.value })}
+                            className="w-full min-h-[42px] rounded-xl border border-stone-dark bg-white px-3.5 py-2 text-sm text-charcoal focus:outline-none focus:ring-2 focus:ring-gold"
+                          />
+                        </div>
+                        <div className="space-y-1">
+                          <label htmlFor={`member-${idx}-dept`} className="block text-[11px] font-semibold uppercase tracking-wider text-charcoal-muted">
+                            Department *
+                          </label>
+                          <select
+                            id={`member-${idx}-dept`}
+                            value={member.department}
+                            onChange={(e) => updateMember(idx, { department: e.target.value })}
+                            className="w-full min-h-[42px] rounded-xl border border-stone-dark bg-white px-3.5 py-2 text-sm text-charcoal focus:outline-none focus:ring-2 focus:ring-gold"
+                          >
+                            {DEPARTMENTS.map((d) => (
+                              <option key={d} value={d}>{d}</option>
+                            ))}
+                          </select>
+                        </div>
+                        <div className="space-y-1">
+                          <label htmlFor={`member-${idx}-year`} className="block text-[11px] font-semibold uppercase tracking-wider text-charcoal-muted">
+                            Year of Study *
+                          </label>
+                          <select
+                            id={`member-${idx}-year`}
+                            value={member.year}
+                            onChange={(e) => updateMember(idx, { year: e.target.value })}
+                            className="w-full min-h-[42px] rounded-xl border border-stone-dark bg-white px-3.5 py-2 text-sm text-charcoal focus:outline-none focus:ring-2 focus:ring-gold"
+                          >
+                            {YEARS.map((y) => (
+                              <option key={y} value={y}>{y}</option>
+                            ))}
+                          </select>
+                        </div>
                       </div>
-                    </div>
+                    </fieldset>
                   ))}
 
                   {members.length < 3 && (

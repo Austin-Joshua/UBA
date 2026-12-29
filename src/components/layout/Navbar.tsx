@@ -56,7 +56,7 @@ export default function Navbar() {
 
   return (
     <>
-      {/* Top Scroll Progress Bar (Infinitus template) */}
+      {/* Top Scroll Progress Bar */}
       <motion.div
         aria-hidden="true"
         className="fixed inset-x-0 top-0 z-[60] h-0.5 origin-left bg-gradient-to-r from-gold via-[#f2d08b] to-gold"
@@ -87,7 +87,7 @@ export default function Navbar() {
               </Link>
             </div>
 
-            {/* Center: Infinitus-style Floating Frosted Capsule Navbar */}
+            {/* Center: Floating Frosted Capsule Navbar */}
             <nav
               aria-label="Primary navigation"
               className="hidden md:flex items-center gap-1 rounded-full border border-cream/20 bg-forest-deep/75 backdrop-blur-xl px-1.5 py-1 shadow-[0_8px_28px_rgba(0,0,0,0.28),inset_0_1px_1px_rgba(255,255,255,0.16)] md:justify-self-center"
