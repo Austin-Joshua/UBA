@@ -7,6 +7,15 @@ Central design tokens live in [`src/design/tokens.ts`](src/design/tokens.ts) and
 - Forest: `#173F32` · Parchment: `#F5EBD5` · Harvest Gold: `#C69A45` · Terracotta: `#A64B35` · Charcoal: `#26352D`
 - Fonts: `Oswald` (display) + `Inter` (body)
 
+## Original UBA Intro Architecture (Restored from `ec9c085`)
+The INFINITUS-style split-curtain loader (`IntroCurtain.tsx`) has been **removed** and replaced with the authentic original UBA cinematic golden emblem intro recovered from commit `ec9c085` of `hemalesh88-clever/UBA_RETRO_26`:
+- `src/components/intro/IntroOverlay.tsx` — orchestrator (`UNNAT BHARAT ABHIYAN` / `Living Roots · RIT Chennai`, no audio file)
+- `src/components/intro/GoldenRays.tsx` — radial golden sunburst light burst
+- `src/components/intro/EnergyRing.tsx` — expanding organic golden energy shockwave ring
+- `src/components/intro/ParticleField.tsx` — flowing golden sparkle particle strands & ember dust
+- `src/components/intro/UbaEmblemReveal.tsx` — official circular UBA emblem reveal with golden halo & gleam pass
+- `src/hooks/useIntroLifecycle.ts` — 6-phase lifecycle (`2800ms` total, `650ms` reduced motion), session-guarded to initial `/` entry only with safety deadline
+
 ## Routing Architecture (`src/App.tsx`)
 | Route | Access | Service Dependencies |
 | --- | --- | --- |
@@ -22,23 +31,11 @@ Central design tokens live in [`src/design/tokens.ts`](src/design/tokens.ts) and
 | `/admin/settings` | Protected | `registrationsService.ts` (`uba_config/gramathon_27`) |
 | `/admin/profile` | Protected | Firebase Auth session + `ALLOWED_ADMIN_EMAILS` |
 
-## Retired Legacy Data Model
-All `RETRO 26` sports-championship modules (`dataService.ts`, `officialSports.ts`, `officialGoods.ts`, `officialProgramme.ts`, `RetroToastCard.tsx`) and unused OCR devDependencies (`pdfjs-dist`, `tesseract.js`) have been retired and deleted. Notifications now use `UbaToastCard.tsx`.
-
 ## Firestore Collections & Permissions (`firestore.rules`)
-- **`gramathon_team_registrations/{docId}`**
-  - Deterministic document ID derived from normalized leader email SHA-256 hash.
-  - Created inside `runTransaction` (`tx.get` → reject if exists → `tx.set`) to prevent concurrent overwrites.
-  - **Public `create`:** strictly validated (`eventId == 'gramathon-27'`, `teamSize` 2–4, `members.size() == teamSize - 1`, `commitmentAccepted == true`, `checkedIn == false`, allowed keys only).
-  - **`read`, `update`, `delete`:** strictly restricted to verified Firebase Auth emails: `austinjoshuamj@gmail.com` and `viswajithrs17@gmail.com`.
-- **`uba_config/{docId}`**
-  - Public `read`; admin-only `write`.
-- All other paths are denied by default.
-
-## QR Pass Verification Design
-- A client-generated SHA-256 digest is **not** an unforgeable cryptographic digital signature.
-- Verification in `/admin/scanner` and `/admin` always queries the canonical Firestore record, matching `teamId`, `qrCredentialId`, and stored `qrHash`, and rejecting unknown, tampered, or already checked-in passes.
-- If tamper-proof asymmetric signing is required in the future, implement it inside a trusted backend or Firebase Cloud Function.
+- **`gramathon_team_registrations/{docId}`** — create-only public schema validation via `runTransaction` (`teamSize` 2–4, `members.size() == teamSize - 1`, `commitmentAccepted == true`, `checkedIn == false`); `read`, `update`, `delete` restricted strictly to verified emails `austinjoshuamj@gmail.com` and `viswajithrs17@gmail.com`.
+- **`uba_config/{docId}`** — public `read`, admin-only `write`.
+- Consider adding **Firebase App Check** or a trusted server endpoint if public submission spam becomes a concern.
+- Client-side SHA-256 digests are **not** unforgeable digital signatures; QR passes are always checked against the canonical Firestore record.
 
 ## Deploying Firestore Rules (Review First)
 ```bash

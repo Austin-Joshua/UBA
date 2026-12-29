@@ -1,13 +1,11 @@
 # Roadmap — UBA RIT Website
 
-1. **Firebase Emulator & Live Rules Verification**
-   - Run automated Firestore rules tests against `firestore.rules` using the Firebase Emulator Suite.
-   - Review and manually deploy `firestore.rules` to `uba-event`.
-2. **Official Content Publication**
-   - Replace `Pending Confirmation` placeholders for adopted panchayat names, leadership, outreach photography, and GRAMATHON ’27 venue/dates/deadline/contact.
-   - Add verified social URLs when available.
-3. **Production Push & Deployment Audit**
-   - Push approved commits to `origin/main` and confirm Vercel (`https://uba-pi.vercel.app/`) env vars, SPA routing, direct deep-links, and admin Google Sign-In.
-4. **Optional Future Enhancements**
-   - Server-side asymmetric QR signing via Cloud Functions if cryptographic non-repudiation is required.
-   - Email confirmation integration.
+1. **Run & Deploy Firestore Rules**
+   - Execute Firestore Emulator Suite tests against `firestore.rules` and deploy via `firebase deploy --only firestore:rules,firestore:indexes` after review.
+2. **Optional Spam / Signing Hardening**
+   - Enable Firebase App Check for public team-registration creates.
+   - Add a Cloud Function / trusted backend for asymmetric QR signing if cryptographic non-repudiation is required.
+3. **Publish Confirmed Official Content**
+   - Replace `Pending Confirmation` entries for adopted panchayats, leadership team, outreach photography, and GRAMATHON ’27 venue/dates/deadline/coordinator contact.
+4. **Live Production Smoke Test**
+   - Verify direct deep links, browser refresh, original intro animation, team registration, QR download, and Google admin sign-in on `https://uba-pi.vercel.app/`.

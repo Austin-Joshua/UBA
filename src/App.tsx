@@ -7,7 +7,7 @@ import { getFirebaseAuth } from './lib/firebase';
 import { isAllowedAdminEmail } from './data/ubaConfig';
 import { useAppStore } from './store/appStore';
 import { scrollPortalToTop } from './utils/helpers';
-import IntroCurtain from './components/layout/IntroCurtain';
+import IntroOverlay from './components/intro/IntroOverlay';
 import UbaToastCard from './components/ui/UbaToastCard';
 import AdminGateModal from './components/admin/AdminGateModal';
 import LandingPage from './pages/LandingPage';
@@ -159,7 +159,7 @@ export default function App() {
           Offline — viewing cached UBA data
         </div>
       )}
-      <IntroCurtain />
+      <IntroOverlay />
       <Toaster
         position="top-center"
         gutter={10}
