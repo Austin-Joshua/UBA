@@ -48,7 +48,7 @@ export function formatStorageActionError(err: unknown, fallback: string): string
 export function logRuntimeArchitectureMode(persistenceMode = 'local-browser-storage'): void {
   if (modeLogged) return;
   modeLogged = true;
-  console.info('[RETRO-Runtime]', {
+  console.info('[UBA-Runtime]', {
     mode: persistenceMode,
     ts: new Date().toISOString(),
   });
@@ -58,7 +58,7 @@ export function reportClientError(context: string, err: unknown): void {
   const route = typeof window !== 'undefined' ? window.location.pathname : 'server';
   const code = extractActionErrorCode(err) || 'unknown';
   const message = sanitizeTelemetryMessage(err);
-  console.error('[RETRO-Telemetry]', {
+  console.error('[UBA-Telemetry]', {
     context,
     code,
     message,

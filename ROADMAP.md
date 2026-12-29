@@ -1,14 +1,13 @@
 # Roadmap — UBA RIT Website
 
-1. **Migrate Secondary Admin Routes off `dataService.ts`**
-   - Wire `/admin/scanner` camera decoding directly to `verifyAndCheckInTeam()` in `src/lib/registrationsService.ts`.
-   - Wire `/admin/reports` exports directly to `gramathon_team_registrations`.
-   - Remove `src/lib/dataService.ts`, `src/data/officialSports.ts`, `src/data/officialGoods.ts`, `src/data/officialProgramme.ts`, and `src/components/ui/RetroToastCard.tsx` once zero imports remain.
-2. **Prune Unused DevDependencies**
-   - Remove `pdfjs-dist` and `tesseract.js` (remnants of the removed bulk OCR import script).
-3. **Publish Confirmed Official Content**
-   - Replace `Pending Confirmation` fields for adopted village names, chapter leadership, gallery photography, and GRAMATHON ’27 venue/schedule/deadline/coordinator contact.
-   - Add verified official social media links when supplied.
-4. **End-to-End Live Deployment Verification**
-   - Verify Firestore security rules for `gramathon_team_registrations` and `uba_config`.
-   - Test direct navigation, nested route refresh, team registration, QR pass download, and Google admin sign-in on `https://uba-pi.vercel.app/`.
+1. **Firebase Emulator & Live Rules Verification**
+   - Run automated Firestore rules tests against `firestore.rules` using the Firebase Emulator Suite.
+   - Review and manually deploy `firestore.rules` to `uba-event`.
+2. **Official Content Publication**
+   - Replace `Pending Confirmation` placeholders for adopted panchayat names, leadership, outreach photography, and GRAMATHON ’27 venue/dates/deadline/contact.
+   - Add verified social URLs when available.
+3. **Production Push & Deployment Audit**
+   - Push approved commits to `origin/main` and confirm Vercel (`https://uba-pi.vercel.app/`) env vars, SPA routing, direct deep-links, and admin Google Sign-In.
+4. **Optional Future Enhancements**
+   - Server-side asymmetric QR signing via Cloud Functions if cryptographic non-repudiation is required.
+   - Email confirmation integration.

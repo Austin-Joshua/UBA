@@ -8,7 +8,7 @@ interface LoadingScreenProps {
 /**
  * Clean Unnat Bharat Abhiyan (UBA) & RIT Deep Forest loading view.
  */
-export default function LoadingScreen({ message = 'Loading RETRO 26 Portal' }: LoadingScreenProps) {
+export default function LoadingScreen({ message = 'Loading UBA RIT Portal' }: LoadingScreenProps) {
   return (
     <div
       role="status"

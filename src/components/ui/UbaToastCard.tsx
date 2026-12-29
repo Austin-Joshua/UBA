@@ -2,16 +2,16 @@ import { motion, useReducedMotion } from 'framer-motion';
 import toast, { resolveValue, type Toast } from 'react-hot-toast';
 import { Check, Info, SpinnerGap, WarningCircle, X } from '@phosphor-icons/react';
 
-interface RetroToastCardProps {
+interface UbaToastCardProps {
   t: Toast;
 }
 
 const EASE_NATURAL = [0.22, 1, 0.36, 1] as const;
 
 /**
- * Forest Cream & Gold notification popup matching the UBA RETRO 26 palette.
+ * Forest, Parchment & Harvest Gold notification card matching the UBA RIT Living Roots palette.
  */
-export default function RetroToastCard({ t }: RetroToastCardProps) {
+export default function UbaToastCard({ t }: UbaToastCardProps) {
   const prefersReducedMotion = useReducedMotion();
   const content = resolveValue(t.message, t);
 

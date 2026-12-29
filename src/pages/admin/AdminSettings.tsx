@@ -1,330 +1,179 @@
-import { useCallback, useEffect, useState } from 'react';
-import {
-  DEFAULT_EVENT_SETTINGS,
-  getEventSettings,
-  updateEventSettings,
-} from '../../lib/dataService';
-import {
-  useAppStore,
-  type EventSettings,
-} from '../../store/appStore';
+import { useState, type FormEvent } from 'react';
+import toast from 'react-hot-toast';
+import { SlidersHorizontal, FloppyDisk } from '@phosphor-icons/react';
 import AdminLayout from '../../components/layout/AdminLayout';
 import {
-  WarningCircle as AlertCircle,
-  FloppyDisk as Save,
-  SpinnerGap as Loader2,
-  Globe,
-  ArrowsClockwise as RefreshCw,
-  Sparkle as Sparkles,
-  CheckCircle,
-} from '@phosphor-icons/react';
-import { getDisplayEventTitle } from '../../utils/helpers';
-import toast from 'react-hot-toast';
+  getLocalEventConfig,
+  saveEventConfig,
+} from '../../lib/registrationsService';
 
 export default function AdminSettings() {
-  const { user, setEventSettings } = useAppStore();
-  const [form, setForm] = useState<EventSettings>(DEFAULT_EVENT_SETTINGS);
-  const [loading, setLoading] = useState(true);
+  const [config, setConfig] = useState(() => getLocalEventConfig());
   const [saving, setSaving] = useState(false);
-  const [loadError, setLoadError] = useState<string | null>(null);
 
-  const loadSettings = useCallback(async (force = false) => {
-    setLoading(true);
-    setLoadError(null);
-    try {
-      const settings = await getEventSettings(force);
-      setForm(settings);
-    } catch {
-      setLoadError('Failed to load event settings cleanly. Tap Retry before saving.');
-      toast.error('Failed to load settings');
-    } finally {
-      setLoading(false);
-    }
-  }, []);
-
-  useEffect(() => {
-    let active = true;
-    getEventSettings(false)
-      .then((settings) => {
-        if (!active) return;
-        setForm(settings);
-        setLoadError(null);
-      })
-      .catch(() => {
-        if (active) {
-          setLoadError('Failed to load event settings cleanly. Tap Retry before saving.');
-          toast.error('Failed to load settings');
-        }
-      })
-      .finally(() => {
-        if (active) setLoading(false);
-      });
-    return () => {
-      active = false;
-    };
-  }, []);
-
-  const handleSave = async () => {
-    if (!form.tempEventName.trim()) {
-      toast.error('Event Title cannot be empty');
-      return;
-    }
+  const handleSave = async (e: FormEvent) => {
+    e.preventDefault();
     setSaving(true);
     try {
-      const normalizedForm: EventSettings = { ...form, whatsappLink: '', authorizedDomains: [] };
-      await updateEventSettings(normalizedForm, user?.uid);
-      setForm(normalizedForm);
-      setEventSettings(normalizedForm);
-      toast.success('Event settings saved and published!');
+      await saveEventConfig(config);
+      toast.success('GRAMATHON ’27 settings saved to Firestore');
     } catch (err: unknown) {
-      toast.error(err instanceof Error ? err.message : 'Failed to save settings');
+      toast.error(err instanceof Error ? err.message : 'Unable to save settings.');
     } finally {
       setSaving(false);
     }
   };
 
-  const { title: previewTitle, isOfficial } = getDisplayEventTitle(form);
-
-  if (loading) {
-    return (
-      <AdminLayout>
-        <div className="flex items-center justify-center py-24">
-          <Loader2 className="w-8 h-8 animate-spin text-forest" />
-        </div>
-      </AdminLayout>
-    );
-  }
-
   return (
     <AdminLayout>
-      <div className="max-w-5xl space-y-6">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div>
-            <h1 className="font-display text-2xl sm:text-3xl font-bold text-forest uppercase">
-              Event Settings
-            </h1>
-            <p className="text-charcoal-muted text-sm">
-              Configure event title, kickoff countdown, contact links, open registration access, and control switches
-            </p>
-          </div>
-          <button type="button" onClick={handleSave} disabled={saving} className="btn-primary text-sm px-6 py-3">
-            {saving ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
-            {saving ? 'Saving...' : 'Save All Settings'}
-          </button>
+      <div className="space-y-6 max-w-4xl">
+        <div>
+          <h1 className="font-display text-2xl sm:text-3xl font-bold uppercase text-forest tracking-tight">
+            GRAMATHON ’27 Settings
+          </h1>
+          <p className="text-xs sm:text-sm text-charcoal-muted mt-0.5">
+            Update approved event metadata in Firestore (`uba_config/gramathon_27`). Leave unconfirmed fields marked Pending Confirmation.
+          </p>
         </div>
 
-        {loadError && (
-          <div
-            role="alert"
-            className="p-3.5 rounded-2xl bg-terracotta/12 border border-terracotta/40 text-terracotta-dark text-xs flex flex-wrap items-center justify-between gap-3"
-          >
-            <span className="flex items-center gap-2 font-medium">
-              <AlertCircle className="w-4 h-4 flex-shrink-0" />
-              {loadError}
-            </span>
+        <form
+          onSubmit={(e) => void handleSave(e)}
+          className="rounded-3xl bg-cream-surface border border-stone p-6 sm:p-8 shadow-sm space-y-5"
+        >
+          <div className="flex items-center gap-2 text-forest pb-3 border-b border-stone">
+            <SlidersHorizontal className="w-5 h-5 text-gold-ink" weight="duotone" />
+            <h2 className="font-display text-lg font-bold uppercase">
+              Public Event Configuration
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div className="space-y-1.5">
+              <label className="text-[11px] font-bold uppercase tracking-wider text-forest">
+                Event Title
+              </label>
+              <input
+                type="text"
+                value={config.name}
+                onChange={(e) => setConfig({ ...config, name: e.target.value })}
+                className="w-full rounded-xl border border-stone-dark bg-white px-3.5 py-2 text-sm text-charcoal focus:outline-none focus:ring-2 focus:ring-gold"
+              />
+            </div>
+
+            <div className="space-y-1.5">
+              <label className="text-[11px] font-bold uppercase tracking-wider text-forest">
+                Edition Label
+              </label>
+              <input
+                type="text"
+                value={config.edition}
+                onChange={(e) => setConfig({ ...config, edition: e.target.value })}
+                className="w-full rounded-xl border border-stone-dark bg-white px-3.5 py-2 text-sm text-charcoal focus:outline-none focus:ring-2 focus:ring-gold"
+              />
+            </div>
+
+            <div className="space-y-1.5">
+              <label className="text-[11px] font-bold uppercase tracking-wider text-forest">
+                Approved Event Date
+              </label>
+              <input
+                type="text"
+                value={config.eventDate}
+                onChange={(e) => setConfig({ ...config, eventDate: e.target.value })}
+                className="w-full rounded-xl border border-stone-dark bg-white px-3.5 py-2 text-sm text-charcoal focus:outline-none focus:ring-2 focus:ring-gold"
+              />
+            </div>
+
+            <div className="space-y-1.5">
+              <label className="text-[11px] font-bold uppercase tracking-wider text-forest">
+                Confirmed Venue
+              </label>
+              <input
+                type="text"
+                value={config.venue}
+                onChange={(e) => setConfig({ ...config, venue: e.target.value })}
+                className="w-full rounded-xl border border-stone-dark bg-white px-3.5 py-2 text-sm text-charcoal focus:outline-none focus:ring-2 focus:ring-gold"
+              />
+            </div>
+
+            <div className="space-y-1.5">
+              <label className="text-[11px] font-bold uppercase tracking-wider text-forest">
+                Registration Deadline
+              </label>
+              <input
+                type="text"
+                value={config.registrationDeadline}
+                onChange={(e) =>
+                  setConfig({ ...config, registrationDeadline: e.target.value })
+                }
+                className="w-full rounded-xl border border-stone-dark bg-white px-3.5 py-2 text-sm text-charcoal focus:outline-none focus:ring-2 focus:ring-gold"
+              />
+            </div>
+
+            <div className="space-y-1.5">
+              <label className="text-[11px] font-bold uppercase tracking-wider text-forest">
+                Implementation Timeline
+              </label>
+              <input
+                type="text"
+                value={config.implementationTimeline}
+                onChange={(e) =>
+                  setConfig({ ...config, implementationTimeline: e.target.value })
+                }
+                className="w-full rounded-xl border border-stone-dark bg-white px-3.5 py-2 text-sm text-charcoal focus:outline-none focus:ring-2 focus:ring-gold"
+              />
+            </div>
+
+            <div className="space-y-1.5 sm:col-span-2">
+              <label className="text-[11px] font-bold uppercase tracking-wider text-forest">
+                Approved Public Contact Information
+              </label>
+              <input
+                type="text"
+                value={config.coordinatorContact}
+                onChange={(e) =>
+                  setConfig({ ...config, coordinatorContact: e.target.value })
+                }
+                className="w-full rounded-xl border border-stone-dark bg-white px-3.5 py-2 text-sm text-charcoal focus:outline-none focus:ring-2 focus:ring-gold"
+              />
+            </div>
+          </div>
+
+          <div className="space-y-1.5">
+            <label className="text-[11px] font-bold uppercase tracking-wider text-forest">
+              Event Description
+            </label>
+            <textarea
+              rows={3}
+              value={config.description}
+              onChange={(e) => setConfig({ ...config, description: e.target.value })}
+              className="w-full rounded-xl border border-stone-dark bg-white px-3.5 py-2 text-sm text-charcoal focus:outline-none focus:ring-2 focus:ring-gold resize-none"
+            />
+          </div>
+
+          <div className="flex flex-wrap items-center justify-between gap-4 pt-2 border-t border-stone">
+            <label className="inline-flex items-center gap-2.5 text-sm font-medium text-forest cursor-pointer">
+              <input
+                type="checkbox"
+                checked={config.registrationOpen}
+                onChange={(e) =>
+                  setConfig({ ...config, registrationOpen: e.target.checked })
+                }
+                className="h-4 w-4 accent-forest"
+              />
+              Team Registration Open ({config.minTeamSize}–{config.maxTeamSize} members)
+            </label>
+
             <button
-              type="button"
-              onClick={() => void loadSettings(true)}
-              className="btn-secondary text-xs py-1.5 px-3 min-h-[34px]"
+              type="submit"
+              disabled={saving}
+              className="inline-flex items-center gap-2 rounded-full bg-forest hover:bg-forest-hover disabled:opacity-60 text-cream font-bold text-xs uppercase tracking-wider px-6 py-2.5 shadow-md"
             >
-              <RefreshCw className="w-3.5 h-3.5" /> Retry
+              <FloppyDisk className="w-4 h-4 text-gold" weight="duotone" />
+              {saving ? 'Saving...' : 'Save Configuration'}
             </button>
           </div>
-        )}
-
-        {/* Dedicated Event Title Section */}
-        <div className="rounded-2xl">
-          <div className="card border-gold/45">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
-            <div className="flex items-center gap-2.5">
-              <Sparkles className="w-5 h-5 text-gold-ink" />
-              <h2 className="text-forest font-display text-xl uppercase">Event Title Configuration</h2>
-            </div>
-            <div className="flex items-center gap-2 text-xs bg-cream border border-stone px-3 py-1.5 rounded-xl">
-              <span className="text-charcoal-muted">Preview:</span>
-              <span className="text-forest font-bold uppercase">{previewTitle}</span>
-              <span className={`font-semibold ${isOfficial ? 'text-success' : 'text-gold-ink'}`}>
-                ({isOfficial ? 'Official' : 'Temporary'})
-              </span>
-            </div>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div>
-              <label className="label">Temporary Event Identity *</label>
-              <input
-                value={form.tempEventName}
-                onChange={(e) => setForm((f) => ({ ...f, tempEventName: e.target.value }))}
-                className="input-field"
-                placeholder="RETRO"
-              />
-              <p className="text-xs text-charcoal-muted mt-1">
-                Displayed across the site until an official title is published.
-              </p>
-            </div>
-
-            <div>
-              <label className="label">Official Event Title (Optional)</label>
-              <input
-                value={form.officialEventTitle}
-                onChange={(e) => setForm((f) => ({ ...f, officialEventTitle: e.target.value }))}
-                className="input-field"
-                placeholder="Enter finalized official event title..."
-              />
-              <label className="flex items-center gap-2.5 mt-2.5 text-xs text-charcoal cursor-pointer">
-                <input
-                  type="checkbox"
-                  checked={Boolean(form.officialTitlePublished)}
-                  onChange={(e) =>
-                    setForm((f) => ({ ...f, officialTitlePublished: e.target.checked }))
-                  }
-                />
-                Publish Official Event Title publicly (overrides temporary title)
-              </label>
-            </div>
-
-            <div className="md:col-span-2">
-              <label className="label">Event Description</label>
-              <textarea
-                value={form.eventDescription}
-                onChange={(e) => setForm((f) => ({ ...f, eventDescription: e.target.value }))}
-                className="input-field resize-none"
-                rows={2}
-              />
-            </div>
-
-            <div>
-              <label className="label">Event Date</label>
-              <input
-                type="date"
-                value={form.eventDate}
-                onChange={(e) => setForm((f) => ({ ...f, eventDate: e.target.value }))}
-                className="input-field"
-              />
-            </div>
-
-            <div>
-              <label className="label">Countdown Target (IST / Asia/Kolkata ISO)</label>
-              <input
-                value={form.countdownTarget}
-                onChange={(e) => setForm((f) => ({ ...f, countdownTarget: e.target.value }))}
-                className="input-field font-mono text-sm"
-                placeholder="2026-12-06T08:00:00+05:30"
-              />
-            </div>
-          </div>
-          </div>
-        </div>
-
-        {/* Event Contact & Organizer Details */}
-        <div className="card">
-          <h2 className="text-forest font-display text-xl uppercase mb-4">
-            Event Contact &amp; Organizer Details
-          </h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div>
-              <label className="label">Organizer Tagline</label>
-              <input
-                value={form.clubInfo}
-                onChange={(e) => setForm((f) => ({ ...f, clubInfo: e.target.value }))}
-                className="input-field"
-                placeholder="RETRO Event Operations"
-              />
-            </div>
-            <div>
-              <label className="label">Sub-label (Optional)</label>
-              <input
-                value={form.collegeName}
-                onChange={(e) => setForm((f) => ({ ...f, collegeName: e.target.value }))}
-                className="input-field"
-                placeholder="Optional venue or city label"
-              />
-            </div>
-            <div>
-              <label className="label">Contact Email</label>
-              <input
-                value={form.contactEmail}
-                onChange={(e) => setForm((f) => ({ ...f, contactEmail: e.target.value }))}
-                className="input-field"
-                type="email"
-              />
-            </div>
-            <div>
-              <label className="label">Contact Phone</label>
-              <input
-                value={form.contactPhone}
-                onChange={(e) => setForm((f) => ({ ...f, contactPhone: e.target.value }))}
-                className="input-field"
-                placeholder="+91 ..."
-              />
-            </div>
-          </div>
-        </div>
-
-        {/* Registration Availability & Access */}
-        <div className="grid md:grid-cols-2 gap-6">
-          <div className="card space-y-3">
-            <h2 className="text-forest font-display text-xl uppercase flex items-center gap-2">
-              <Globe className="w-5 h-5 text-forest" /> Open Email Registration Access
-            </h2>
-            <p className="text-charcoal-muted text-xs leading-relaxed">
-              RETRO accepts any valid email address across Gmail, Outlook, Yahoo, iCloud, Proton, personal domains, or institutional domains for registration and Google Sign-In.
-            </p>
-            <div className="p-3 rounded-xl bg-success/10 border border-success/25 text-xs text-forest font-medium flex items-center gap-2">
-              <CheckCircle className="w-4 h-4 text-success flex-shrink-0" />
-              Domain restriction disabled — open to all valid email domains.
-            </div>
-          </div>
-
-          <div className="card space-y-4">
-            <h2 className="text-forest font-display text-xl uppercase mb-2 flex items-center gap-2">
-              <CheckCircle className="w-5 h-5 text-success" /> Registration & Auth Switches
-            </h2>
-            {[
-              {
-                key: 'registrationOpen' as const,
-                title: 'Student Registration Open',
-                desc: 'Allow new students to create accounts',
-              },
-              {
-                key: 'sportRegistrationOpen' as const,
-                title: 'Sport Selection Open',
-                desc: 'Allow choosing sports during registration',
-              },
-              {
-                key: 'emailPasswordAuthEnabled' as const,
-                title: 'Email & Password Login Enabled',
-                desc: 'Allow password login & signup forms alongside Google Sign-In (strictly enforces email verification)',
-              },
-            ].map((toggle) => (
-              <div
-                key={toggle.key}
-                className="flex items-center justify-between gap-4 p-3 rounded-xl bg-cream border border-stone"
-              >
-                <div>
-                  <div className="text-charcoal text-sm font-semibold">{toggle.title}</div>
-                  <div className="text-charcoal-muted text-xs">{toggle.desc}</div>
-                </div>
-                <button
-                  type="button"
-                  role="switch"
-                  aria-checked={Boolean(form[toggle.key])}
-                  aria-label={toggle.title}
-                  onClick={() => setForm((f) => ({ ...f, [toggle.key]: !f[toggle.key] }))}
-                  className={`w-12 h-6 rounded-full transition-all flex-shrink-0 ${
-                    form[toggle.key] ? 'bg-success' : 'bg-stone-dark'
-                  }`}
-                >
-                  <div
-                    className={`w-5 h-5 bg-white rounded-full shadow transition-all mx-0.5 ${
-                      form[toggle.key] ? 'translate-x-6' : ''
-                    }`}
-                  />
-                </button>
-              </div>
-            ))}
-          </div>
-        </div>
+        </form>
       </div>
     </AdminLayout>
   );

@@ -5,6 +5,7 @@ import {
   onSnapshot,
   orderBy,
   query,
+  runTransaction,
   setDoc,
   updateDoc,
   deleteDoc,
@@ -263,8 +264,20 @@ export async function createTeamRegistration(
   };
 
   try {
-    await setDoc(doc(db, REGISTRATIONS_COLLECTION, registration.id), registration);
+    const docRef = doc(db, REGISTRATIONS_COLLECTION, registration.id);
+    await runTransaction(db, async (tx) => {
+      const existingSnap = await tx.get(docRef);
+      if (existingSnap.exists()) {
+        throw new Error('DUPLICATE_LEADER_EMAIL');
+      }
+      tx.set(docRef, registration);
+    });
   } catch (err: unknown) {
+    if (err instanceof Error && err.message === 'DUPLICATE_LEADER_EMAIL') {
+      throw new Error(
+        'A registration for this Team Leader email already exists.'
+      );
+    }
     const codeStr =
       err && typeof err === 'object' && 'code' in err && typeof err.code === 'string'
         ? err.code

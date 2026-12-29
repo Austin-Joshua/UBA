@@ -8,7 +8,7 @@ import { isAllowedAdminEmail } from './data/ubaConfig';
 import { useAppStore } from './store/appStore';
 import { scrollPortalToTop } from './utils/helpers';
 import IntroCurtain from './components/layout/IntroCurtain';
-import RetroToastCard from './components/ui/RetroToastCard';
+import UbaToastCard from './components/ui/UbaToastCard';
 import AdminGateModal from './components/admin/AdminGateModal';
 import LandingPage from './pages/LandingPage';
 import AboutPage from './pages/AboutPage';
@@ -170,7 +170,7 @@ export default function App() {
           duration: 3800,
         }}
       >
-        {(t) => <RetroToastCard t={t} />}
+        {(t) => <UbaToastCard t={t} />}
       </Toaster>
       <Suspense fallback={null}>
         <Routes>

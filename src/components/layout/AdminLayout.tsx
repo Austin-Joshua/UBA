@@ -15,7 +15,6 @@ import {
 } from '@phosphor-icons/react';
 import { signOut as firebaseSignOut } from 'firebase/auth';
 import { getFirebaseAuth } from '../../lib/firebase';
-import { clearLocalSessionId } from '../../lib/dataService';
 import { useAppStore } from '../../store/appStore';
 import { UBA_IDENTITY } from '../../data/ubaConfig';
 import { scrollPortalToTop } from '../../utils/helpers';
@@ -161,7 +160,6 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
 
   const handleLogout = async () => {
     setProfileOpen(false);
-    clearLocalSessionId(user?.uid);
     const fbAuth = getFirebaseAuth();
     if (fbAuth) {
       await firebaseSignOut(fbAuth).catch(() => {});

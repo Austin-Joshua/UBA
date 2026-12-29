@@ -1,4 +1,4 @@
-import { RETRO_OFFICIAL_IDENTITY } from '../data/officialProgramme';
+import { UBA_IDENTITY } from '../data/ubaConfig';
 
 export interface ReportExportMeta {
   title: string;
@@ -214,7 +214,7 @@ export async function exportReportPDF(
     doc.text(
       (
         meta.institution ||
-        `${RETRO_OFFICIAL_IDENTITY.clubTitle} · ${RETRO_OFFICIAL_IDENTITY.primaryBrand}`
+        `${UBA_IDENTITY.fullName} · ${UBA_IDENTITY.chapter}`
       ).toUpperCase(),
       textLeftX,
       topMargin + 7.2
@@ -262,7 +262,7 @@ export async function exportReportPDF(
     doc.setTextColor(23, 63, 50);
     doc.setFont('helvetica', 'bold');
     doc.setFontSize(8);
-    doc.text(`UNNAT BHARAT ABHIYAN · RETRO 26 — ${meta.title}`, marginX, topMargin + 3.5);
+    doc.text(`UNNAT BHARAT ABHIYAN · RIT CHENNAI — ${meta.title}`, marginX, topMargin + 3.5);
     doc.setTextColor(74, 93, 82);
     doc.setFont('helvetica', 'normal');
     doc.text(generatedLabel, pageWidth - marginX, topMargin + 3.5, { align: 'right' });
@@ -376,7 +376,7 @@ export async function exportReportPDF(
     doc.setFontSize(7.5);
     doc.setTextColor(100, 116, 139);
     doc.text(
-      'RETRO Official Event Report',
+      'UBA RIT Official Event Report',
       marginX,
       pageHeight - 6.5
     );

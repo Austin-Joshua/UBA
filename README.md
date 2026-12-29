@@ -7,25 +7,23 @@ Standalone website for the **Unnat Bharat Abhiyan (UBA)** chapter at **Rajalaksh
 - **Visual Identity:** *LIVING ROOTS — A Digital Village Canvas*
 
 ## Key Features
-- **Design System & Accessibility:** Forest (`#173F32`), Parchment (`#F5EBD5`), Harvest Gold (`#C69A45`), Terracotta (`#A64B35`), and Charcoal (`#26352D`) tokens in `src/design/tokens.ts` with full Light & Dark Mode support and reduced-motion respect.
-- **Interactive Chapter Experience:** Horizontal sliding Initiatives carousel (with keyboard navigation), interactive **Village Atlas**, and consent-first **Grama Voice** storytelling section.
-- **GRAMATHON ’27 (`/events`):** Five-phase event journey, eight official domains, participation rules, Trophy & Certificate awards (no cash prizes), configurable pending schedule/venue/deadline/contact, and **2–4 member team registration** with Firebase Firestore persistence and SHA-256 verifiable QR Team Passes.
-- **Protected Admin Console (`/admin`):** Hidden footer trigger (5 rapid taps or 1.5s hold) opens Firebase Auth sign-in strictly restricted to `austinjoshuamj@gmail.com` and `viswajithrs17@gmail.com`.
+- **Design System & Accessibility:** Forest (`#173F32`), Parchment (`#F5EBD5`), Harvest Gold (`#C69A45`), Terracotta (`#A64B35`), and Charcoal (`#26352D`) tokens in `src/design/tokens.ts` with Light & Dark Mode support and reduced-motion respect.
+- **Interactive Chapter Experience:** Accessible horizontal `InitiativeCarousel`, interactive `VillageAtlasSection`, and consent-first `GramaVoiceSection`.
+- **GRAMATHON ’27 (`/events`):** Five-phase journey, eight domains, participation rules, Trophy & Certificate awards (no cash prizes), configurable pending schedule/venue/deadline/contact, and **2–4 member team registration** with Firestore `runTransaction` duplicate prevention and verifiable QR Team Passes.
+- **Protected Admin Console (`/admin/*`):** Hidden footer trigger (5 rapid taps or 1.5s hold) opens Firebase Auth sign-in strictly restricted to `austinjoshuamj@gmail.com` and `viswajithrs17@gmail.com`. Includes `/admin`, `/admin/scanner`, `/admin/reports`, `/admin/settings`, and `/admin/profile`.
 
-## Tech Stack
-React 19, TypeScript, Vite 8, Tailwind CSS 3, Framer Motion, React Router 7, Firebase (Firestore, Auth, Analytics), `react-qr-code`, `html2canvas`, Vitest, Oxlint.
+## Required Environment Variables (see `.env.example`)
+`VITE_FIREBASE_API_KEY`, `VITE_FIREBASE_AUTH_DOMAIN`, `VITE_FIREBASE_DATABASE_URL`, `VITE_FIREBASE_PROJECT_ID`, `VITE_FIREBASE_STORAGE_BUCKET`, `VITE_FIREBASE_MESSAGING_SENDER_ID`, `VITE_FIREBASE_APP_ID`, `VITE_FIREBASE_MEASUREMENT_ID`.
 
 ## Documentation
 - [ARCHITECTURE.md](./ARCHITECTURE.md)
 - [IMPLEMENTATION_STATUS.md](./IMPLEMENTATION_STATUS.md)
 - [ROADMAP.md](./ROADMAP.md)
-- [.env.example](./.env.example)
+- [firestore.rules](./firestore.rules)
 
-## Scripts
+## Verification
 ```bash
-npm install
-npm run dev
 npm run lint
-npm run test
+npx vitest run
 npm run build
 ```

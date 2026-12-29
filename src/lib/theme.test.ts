@@ -59,8 +59,8 @@ describe('UBA Forest & Cream Heritage Theme Persistence', () => {
     Object.defineProperty(globalThis, 'document', { value: docMock, configurable: true });
   });
 
-  it('defaults cleanly to UBA Cream/Forest light heritage theme', () => {
-    expect(getStoredTheme()).toBe('light');
+  it('defaults to light when no preference is stored and system prefers light', () => {
+    expect(getStoredTheme()).toBeNull();
     expect(resolveInitialTheme()).toBe('light');
 
     applyThemeToDocument('light', false);
@@ -69,13 +69,16 @@ describe('UBA Forest & Cream Heritage Theme Persistence', () => {
     expect(metaThemeColor).toBe('#173F32');
   });
 
-  it('maintains light Cream/Forest theme even when toggleTheme is invoked', () => {
+  it('persists and toggles between light and dark themes cleanly', () => {
     useThemeStore.getState().setTheme('dark', { persist: true, animate: false });
-    expect(useThemeStore.getState().theme).toBe('light');
-    expect(store.get(THEME_STORAGE_KEY)).toBe('light');
+    expect(useThemeStore.getState().theme).toBe('dark');
+    expect(store.get(THEME_STORAGE_KEY)).toBe('dark');
+    expect(classes.has('dark')).toBe(true);
+    expect(metaThemeColor).toBe('#0B1913');
 
     useThemeStore.getState().toggleTheme();
     expect(useThemeStore.getState().theme).toBe('light');
+    expect(store.get(THEME_STORAGE_KEY)).toBe('light');
     expect(classes.has('dark')).toBe(false);
     expect(metaThemeColor).toBe('#173F32');
   });
