@@ -156,6 +156,47 @@
     color: #F2EAD7;
   }
 
+  /* Keep fixed event-brand panels strictly theme-independent in both Light & Dark mode */
+  .event-brand-panel {
+    background-color: #173F32;
+    color: #F5EBD5;
+    border-color: rgba(198, 154, 69, 0.55);
+  }
+  .event-brand-panel .event-brand-title {
+    color: #F5EBD5;
+  }
+  .event-brand-panel .event-brand-accent {
+    color: #E4BE6C;
+  }
+  .event-brand-panel .event-brand-muted {
+    color: rgba(245, 235, 213, 0.86);
+  }
+
+  /* Targeted smooth theme colour transition (avoids layout shifts) */
+  body,
+  header,
+  footer,
+  main,
+  .bg-cream,
+  .bg-cream-surface,
+  .bg-cream-elevated {
+    transition-property: background-color, border-color, color;
+    transition-duration: 180ms;
+    transition-timing-function: ease;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    body,
+    header,
+    footer,
+    main,
+    .bg-cream,
+    .bg-cream-surface,
+    .bg-cream-elevated {
+      transition-duration: 0ms !important;
+    }
+  }
+
   .dark input:not([type='checkbox']):not([type='radio']),
   .dark select,
   .dark textarea {
@@ -175,6 +216,16 @@
 
   .dark .text-cream {
     color: #F2EAD7;
+  }
+
+  /* Ensure gold buttons always have dark readable ink in both themes */
+  .bg-gold {
+    color: #0F2B22;
+  }
+
+  /* Readable body line-length & spacing comfort */
+  p {
+    line-height: 1.65;
   }
 
   * {

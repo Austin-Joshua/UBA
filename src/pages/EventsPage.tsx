@@ -171,8 +171,8 @@ export default function EventsPage() {
     <div className="min-h-screen bg-cream text-charcoal flex flex-col overflow-x-clip">
       <Navbar />
 
-      {/* GRAMATHON '27 HERO */}
-      <section className="relative bg-forest text-cream pt-28 pb-16 sm:pt-32 sm:pb-20 overflow-hidden border-b border-gold/25">
+      {/* GRAMATHON '27 HERO — Theme-Independent Brand Panel */}
+      <section className="event-brand-panel relative pt-28 pb-16 sm:pt-32 sm:pb-20 overflow-hidden border-b border-gold/30">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 opacity-[0.07]"
@@ -184,17 +184,17 @@ export default function EventsPage() {
         />
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl space-y-4">
-            <span className="inline-flex items-center gap-2 rounded-full border border-gold/45 bg-forest-deep/70 px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.18em] text-gold">
+            <span className="inline-flex items-center gap-2 rounded-full border border-[#C69A45]/50 bg-[#0F2B22]/80 px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.18em] text-[#E4BE6C]">
               <Sparkle className="w-3.5 h-3.5" weight="fill" />
               {event.association} · {event.organiser}
             </span>
-            <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold uppercase tracking-tight leading-[1.06]">
-              {event.name} — <span className="text-gold">{event.edition}</span>
+            <h1 className="event-brand-title font-display text-4xl sm:text-5xl lg:text-6xl font-bold uppercase tracking-tight leading-[1.06]">
+              {event.name} — <span className="event-brand-accent">{event.edition}</span>
             </h1>
-            <p className="text-sm sm:text-base text-cream/85 leading-relaxed">
+            <p className="event-brand-muted text-sm sm:text-base leading-relaxed">
               {event.description}
             </p>
-            <div className="pt-2 flex flex-wrap gap-x-6 gap-y-2 text-xs font-semibold text-gold">
+            <div className="event-brand-accent pt-2 flex flex-wrap gap-x-6 gap-y-2 text-xs font-semibold">
               <span className="inline-flex items-center gap-1.5">
                 <CalendarBlank className="w-4 h-4" weight="duotone" />
                 Event Date: {event.eventDate}
@@ -211,14 +211,14 @@ export default function EventsPage() {
             <div className="pt-3 flex flex-wrap gap-3">
               <a
                 href="#register"
-                className="inline-flex items-center gap-2 rounded-full bg-gold hover:bg-[#d8b05b] text-forest-deep font-bold text-sm px-6 py-3 shadow-lg transition-all"
+                className="inline-flex items-center gap-2 rounded-full bg-[#C69A45] hover:bg-[#d8b05b] text-[#0F2B22] font-bold text-sm px-6 py-3 shadow-lg transition-colors"
               >
                 Register Your Team
                 <ArrowRight className="w-4 h-4" weight="bold" />
               </a>
               <a
                 href="#domains"
-                className="inline-flex items-center gap-2 rounded-full border border-cream/35 bg-white/5 hover:bg-white/15 text-cream font-semibold text-sm px-6 py-3 transition-all"
+                className="inline-flex items-center gap-2 rounded-full border border-[#F5EBD5]/35 bg-white/5 hover:bg-white/15 text-[#F5EBD5] font-semibold text-sm px-6 py-3 transition-colors"
               >
                 View 8 Domains
               </a>
@@ -585,62 +585,101 @@ export default function EventsPage() {
                 </div>
 
                 {/* Team Leader */}
-                <div className="rounded-2xl bg-cream border border-stone p-5 space-y-4">
-                  <h3 className="font-display text-base font-bold uppercase text-forest">
+                <fieldset className="rounded-2xl bg-cream border border-stone p-5 space-y-4">
+                  <legend className="px-1 font-display text-base font-bold uppercase text-forest">
                     Member 1 — Team Leader *
-                  </h3>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-                    <input
-                      type="text"
-                      required
-                      placeholder="Full Name *"
-                      value={leader.name}
-                      onChange={(e) => setLeader({ ...leader, name: e.target.value })}
-                      className="rounded-xl border border-stone-dark bg-white px-3.5 py-2 text-sm text-charcoal focus:outline-none focus:ring-2 focus:ring-gold"
-                    />
-                    <input
-                      type="email"
-                      required
-                      placeholder="Email Address *"
-                      value={leader.email}
-                      onChange={(e) => setLeader({ ...leader, email: e.target.value })}
-                      className="rounded-xl border border-stone-dark bg-white px-3.5 py-2 text-sm text-charcoal focus:outline-none focus:ring-2 focus:ring-gold"
-                    />
-                    <input
-                      type="tel"
-                      required
-                      placeholder="Phone Number *"
-                      value={leader.phone}
-                      onChange={(e) => setLeader({ ...leader, phone: e.target.value })}
-                      className="rounded-xl border border-stone-dark bg-white px-3.5 py-2 text-sm text-charcoal focus:outline-none focus:ring-2 focus:ring-gold"
-                    />
-                    <input
-                      type="text"
-                      placeholder="Register / Roll No."
-                      value={leader.rollNumber}
-                      onChange={(e) => setLeader({ ...leader, rollNumber: e.target.value })}
-                      className="rounded-xl border border-stone-dark bg-white px-3.5 py-2 text-sm text-charcoal focus:outline-none focus:ring-2 focus:ring-gold"
-                    />
-                    <select
-                      value={leader.department}
-                      onChange={(e) => setLeader({ ...leader, department: e.target.value })}
-                      className="rounded-xl border border-stone-dark bg-white px-3.5 py-2 text-sm text-charcoal focus:outline-none focus:ring-2 focus:ring-gold"
-                    >
-                      {DEPARTMENTS.map((d) => (
-                        <option key={d} value={d}>{d}</option>
-                      ))}
-                    </select>
-                    <select
-                      value={leader.year}
-                      onChange={(e) => setLeader({ ...leader, year: e.target.value })}
-                      className="rounded-xl border border-stone-dark bg-white px-3.5 py-2 text-sm text-charcoal focus:outline-none focus:ring-2 focus:ring-gold"
-                    >
-                      {YEARS.map((y) => (
-                        <option key={y} value={y}>{y}</option>
-                      ))}
-                    </select>
+                  </legend>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+                    <div className="space-y-1">
+                      <label htmlFor="leader-name" className="block text-[11px] font-semibold uppercase tracking-wider text-charcoal-muted">
+                        Full Name *
+                      </label>
+                      <input
+                        id="leader-name"
+                        type="text"
+                        required
+                        autoComplete="name"
+                        placeholder="Enter full name"
+                        value={leader.name}
+                        onChange={(e) => setLeader({ ...leader, name: e.target.value })}
+                        className="w-full min-h-[42px] rounded-xl border border-stone-dark bg-white px-3.5 py-2 text-sm text-charcoal focus:outline-none focus:ring-2 focus:ring-gold"
+                      />
+                    </div>
+                    <div className="space-y-1">
+                      <label htmlFor="leader-email" className="block text-[11px] font-semibold uppercase tracking-wider text-charcoal-muted">
+                        Email Address *
+                      </label>
+                      <input
+                        id="leader-email"
+                        type="email"
+                        required
+                        autoComplete="email"
+                        placeholder="name@ritchennai.edu.in"
+                        value={leader.email}
+                        onChange={(e) => setLeader({ ...leader, email: e.target.value })}
+                        className="w-full min-h-[42px] rounded-xl border border-stone-dark bg-white px-3.5 py-2 text-sm text-charcoal focus:outline-none focus:ring-2 focus:ring-gold"
+                      />
+                    </div>
+                    <div className="space-y-1">
+                      <label htmlFor="leader-phone" className="block text-[11px] font-semibold uppercase tracking-wider text-charcoal-muted">
+                        Phone Number *
+                      </label>
+                      <input
+                        id="leader-phone"
+                        type="tel"
+                        required
+                        autoComplete="tel"
+                        placeholder="+91 XXXXX XXXXX"
+                        value={leader.phone}
+                        onChange={(e) => setLeader({ ...leader, phone: e.target.value })}
+                        className="w-full min-h-[42px] rounded-xl border border-stone-dark bg-white px-3.5 py-2 text-sm text-charcoal focus:outline-none focus:ring-2 focus:ring-gold"
+                      />
+                    </div>
+                    <div className="space-y-1">
+                      <label htmlFor="leader-roll" className="block text-[11px] font-semibold uppercase tracking-wider text-charcoal-muted">
+                        Register / Roll No.
+                      </label>
+                      <input
+                        id="leader-roll"
+                        type="text"
+                        placeholder="Optional"
+                        value={leader.rollNumber}
+                        onChange={(e) => setLeader({ ...leader, rollNumber: e.target.value })}
+                        className="w-full min-h-[42px] rounded-xl border border-stone-dark bg-white px-3.5 py-2 text-sm text-charcoal focus:outline-none focus:ring-2 focus:ring-gold"
+                      />
+                    </div>
+                    <div className="space-y-1">
+                      <label htmlFor="leader-dept" className="block text-[11px] font-semibold uppercase tracking-wider text-charcoal-muted">
+                        Department *
+                      </label>
+                      <select
+                        id="leader-dept"
+                        value={leader.department}
+                        onChange={(e) => setLeader({ ...leader, department: e.target.value })}
+                        className="w-full min-h-[42px] rounded-xl border border-stone-dark bg-white px-3.5 py-2 text-sm text-charcoal focus:outline-none focus:ring-2 focus:ring-gold"
+                      >
+                        {DEPARTMENTS.map((d) => (
+                          <option key={d} value={d}>{d}</option>
+                        ))}
+                      </select>
+                    </div>
+                    <div className="space-y-1">
+                      <label htmlFor="leader-year" className="block text-[11px] font-semibold uppercase tracking-wider text-charcoal-muted">
+                        Year of Study *
+                      </label>
+                      <select
+                        id="leader-year"
+                        value={leader.year}
+                        onChange={(e) => setLeader({ ...leader, year: e.target.value })}
+                        className="w-full min-h-[42px] rounded-xl border border-stone-dark bg-white px-3.5 py-2 text-sm text-charcoal focus:outline-none focus:ring-2 focus:ring-gold"
+                      >
+                        {YEARS.map((y) => (
+                          <option key={y} value={y}>{y}</option>
+                        ))}
+                      </select>
+                    </div>
                   </div>
-                </div>
+                </fieldset>
 
                 {/* Additional Members (1 to 3 => total 2 to 4) */}
                 <div className="space-y-4">

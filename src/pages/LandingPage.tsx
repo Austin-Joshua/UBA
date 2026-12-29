@@ -252,38 +252,38 @@ export default function LandingPage() {
         </motion.div>
       </div>
 
-      {/* FLAGSHIP EVENT SPOTLIGHT: GRAMATHON '27 */}
+      {/* FLAGSHIP EVENT SPOTLIGHT: GRAMATHON '27 — Fixed Theme-Independent Brand Panel */}
       <section className="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-12 sm:pt-16">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.25 }}
           transition={{ duration: 0.5, ease: LIVING_ROOTS_MOTION.easeOut }}
-          className="rounded-3xl bg-cream-surface border border-gold/50 shadow-xl p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6"
+          className="event-brand-panel rounded-3xl border shadow-xl p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6"
         >
           <div className="space-y-2.5 max-w-2xl">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-forest text-gold text-[11px] font-bold uppercase tracking-[0.16em] px-3 py-1">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#C69A45] text-[#0F2B22] text-[11px] font-bold uppercase tracking-[0.16em] px-3 py-1">
                 <Trophy className="w-3.5 h-3.5" weight="fill" />
                 Flagship Event
               </span>
-              <span className="text-[11px] font-semibold uppercase tracking-wider text-gold-ink">
+              <span className="event-brand-accent text-[11px] font-semibold uppercase tracking-wider">
                 {LIVING_ROOTS_CONCEPT.name} · {DEFAULT_GRAMATHON_CONFIG.edition}
               </span>
             </div>
-            <h2 className="font-display text-2xl sm:text-4xl font-bold uppercase text-forest tracking-tight">
+            <h2 className="event-brand-title font-display text-2xl sm:text-4xl font-bold uppercase tracking-tight">
               {DEFAULT_GRAMATHON_CONFIG.name} — {DEFAULT_GRAMATHON_CONFIG.edition}
             </h2>
-            <p className="text-sm text-charcoal-muted leading-relaxed">
+            <p className="event-brand-muted text-sm leading-relaxed">
               {DEFAULT_GRAMATHON_CONFIG.description}
             </p>
-            <div className="pt-1 flex flex-wrap gap-x-5 gap-y-2 text-xs font-semibold text-forest">
+            <div className="event-brand-accent pt-1 flex flex-wrap gap-x-5 gap-y-2 text-xs font-semibold">
               <span className="inline-flex items-center gap-1.5">
-                <CalendarBlank className="w-4 h-4 text-gold-ink" weight="duotone" />
+                <CalendarBlank className="w-4 h-4" weight="duotone" />
                 Date: {DEFAULT_GRAMATHON_CONFIG.eventDate}
               </span>
               <span className="inline-flex items-center gap-1.5">
-                <MapPin className="w-4 h-4 text-gold-ink" weight="duotone" />
+                <MapPin className="w-4 h-4" weight="duotone" />
                 Venue: {DEFAULT_GRAMATHON_CONFIG.venue}
               </span>
             </div>
@@ -293,10 +293,10 @@ export default function LandingPage() {
             <MagneticWrap strength={4}>
               <Link
                 to="/events"
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full bg-forest hover:bg-forest-hover active:scale-[0.98] text-cream font-bold text-sm px-6 py-3.5 shadow-md transition-all"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full bg-[#C69A45] hover:bg-[#d8b05b] active:scale-[0.98] text-[#0F2B22] font-bold text-sm px-6 py-3.5 shadow-md transition-colors"
               >
                 Register Team (2–4 Members)
-                <ArrowRight className="w-4 h-4 text-gold" />
+                <ArrowRight className="w-4 h-4" weight="bold" />
               </Link>
             </MagneticWrap>
           </div>
