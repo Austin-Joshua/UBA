@@ -9,7 +9,7 @@ import { UBA_GALLERY, type UbaGalleryItem } from '../data/ubaConfig';
 const CATEGORIES: Array<'All' | UbaGalleryItem['category']> = [
   'All',
   'Education',
-  'Environment',
+  'Water',
   'Health',
   'Community',
 ];

@@ -2,15 +2,14 @@ import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import {
   ArrowRight,
-  CheckCircle,
   Compass,
-  MapPin,
   Target,
 } from '@phosphor-icons/react';
 import Navbar from '../components/layout/Navbar';
 import PageHeader from '../components/layout/PageHeader';
 import SiteFooter from '../components/layout/SiteFooter';
-import { UBA_IDENTITY, UBA_INITIATIVES, UBA_STATS, UBA_VILLAGES } from '../data/ubaConfig';
+import VillageAtlasSection from '../components/uba/VillageAtlasSection';
+import { UBA_IDENTITY, UBA_INITIATIVES } from '../data/ubaConfig';
 
 export default function AboutPage() {
   return (
@@ -61,63 +60,10 @@ export default function AboutPage() {
           </motion.div>
         </section>
 
-        {/* Stats Highlight */}
-        <section className="rounded-3xl bg-forest text-cream border border-gold/35 p-6 sm:p-10 shadow-xl">
-          <div className="grid grid-cols-3 gap-4 text-center">
-            {UBA_STATS.map((stat, idx) => (
-              <div
-                key={stat.label}
-                className={idx > 0 ? 'border-l border-gold/25 pl-2' : ''}
-              >
-                <div className="font-display text-3xl sm:text-5xl font-bold text-gold tabular-nums">
-                  {stat.value}
-                </div>
-                <div className="mt-1 text-[10px] sm:text-xs font-semibold uppercase tracking-wider text-cream/75">
-                  {stat.label}
-                </div>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        {/* Adopted Villages */}
-        <section className="space-y-6">
-          <div>
-            <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-gold-ink">
-              Field Footprint
-            </span>
-            <h2 className="mt-1 font-display text-3xl font-bold uppercase text-forest">
-              Adopted Village Cluster
-            </h2>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-            {UBA_VILLAGES.map((village, idx) => (
-              <motion.div
-                key={village.name}
-                initial={{ opacity: 0, y: 12 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: idx * 0.04 }}
-                className="rounded-2xl bg-cream-surface border border-stone p-5 flex items-start gap-3 shadow-sm"
-              >
-                <div className="w-9 h-9 rounded-xl bg-forest/10 text-forest flex items-center justify-center flex-shrink-0">
-                  <MapPin className="w-5 h-5" weight="duotone" />
-                </div>
-                <div className="min-w-0">
-                  <div className="font-display text-base font-bold uppercase text-forest">
-                    {village.name}
-                  </div>
-                  <p className="text-xs text-charcoal-muted mt-1">{village.focus}</p>
-                  <span className="mt-2 inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider text-success">
-                    <CheckCircle className="w-3.5 h-3.5" weight="fill" />
-                    {village.status}
-                  </span>
-                </div>
-              </motion.div>
-            ))}
-          </div>
-        </section>
+        {/* Interactive Village Atlas */}
+        <div className="-mx-4 sm:-mx-6 lg:-mx-8">
+          <VillageAtlasSection />
+        </div>
 
         {/* Focus Pillars Summary */}
         <section className="space-y-6">

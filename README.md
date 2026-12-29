@@ -1,47 +1,31 @@
 # Unnat Bharat Abhiyan (UBA) — RIT Chennai
 
-Official website for the **Unnat Bharat Abhiyan (UBA)** chapter at **Rajalakshmi Institute of Technology, Chennai**.
+Standalone website for the **Unnat Bharat Abhiyan (UBA)** chapter at **Rajalakshmi Institute of Technology, Chennai**, featuring **GRAMATHON ’27 — Rural Hackathon** as its flagship event.
 
----
+- **Live Deployment:** https://uba-pi.vercel.app/
+- **Repository:** https://github.com/Austin-Joshua/UBA
+- **Visual Identity:** *LIVING ROOTS — A Digital Village Canvas*
 
-## Features
-
-- **Infinitus-Inspired Design & Motion:** Split-curtain intro animation with rotating UBA medallion, frosted capsule navbar with spring active pill indicator, subtle grid hero with cursor spotlight, and scroll-linked parallax.
-- **Upcoming Event Registration & Instant QR Pass:** Public registration form at `/events` that issues a verifiable SHA-256 QR Entry Pass immediately upon submission with a downloadable pass card and confirmation banner.
-- **Firebase Ready with Local Fallback:** Drop your Firebase project credentials into `.env` (see `.env.example`) to enable live Firestore cloud sync for event registrations and event configuration. Works seamlessly with local browser storage when unconfigured.
-- **Hidden Admin Discovery & Console:** Authorized coordinators can unlock the private Admin Gate by tapping the footer brand emblem **5 times rapidly** (or pressing and holding for **1.5 seconds**). Includes live registration management, QR/Pass-ID verification & check-in, CSV export, and upcoming event configuration.
-
----
+## Key Features
+- **Design System & Accessibility:** Forest (`#173F32`), Parchment (`#F5EBD5`), Harvest Gold (`#C69A45`), Terracotta (`#A64B35`), and Charcoal (`#26352D`) tokens in `src/design/tokens.ts` with full Light & Dark Mode support and reduced-motion respect.
+- **Interactive Chapter Experience:** Horizontal sliding Initiatives carousel (with keyboard navigation), interactive **Village Atlas**, and consent-first **Grama Voice** storytelling section.
+- **GRAMATHON ’27 (`/events`):** Five-phase event journey, eight official domains, participation rules, Trophy & Certificate awards (no cash prizes), configurable pending schedule/venue/deadline/contact, and **2–4 member team registration** with Firebase Firestore persistence and SHA-256 verifiable QR Team Passes.
+- **Protected Admin Console (`/admin`):** Hidden footer trigger (5 rapid taps or 1.5s hold) opens Firebase Auth sign-in strictly restricted to `austinjoshuamj@gmail.com` and `viswajithrs17@gmail.com`.
 
 ## Tech Stack
+React 19, TypeScript, Vite 8, Tailwind CSS 3, Framer Motion, React Router 7, Firebase (Firestore, Auth, Analytics), `react-qr-code`, `html2canvas`, Vitest, Oxlint.
 
-- **Frontend:** React 19, TypeScript, Vite 8, Tailwind CSS 3, Framer Motion, React Router 7, Zustand 5
-- **Database / Sync:** Firebase Firestore (with automatic localStorage + BroadcastChannel fallback)
-- **QR & Exports:** `react-qr-code`, `qr-scanner`, `html2canvas`, `jspdf`, `xlsx`
-- **Tooling:** Oxlint, Vitest
+## Documentation
+- [ARCHITECTURE.md](./ARCHITECTURE.md)
+- [IMPLEMENTATION_STATUS.md](./IMPLEMENTATION_STATUS.md)
+- [ROADMAP.md](./ROADMAP.md)
+- [.env.example](./.env.example)
 
----
-
-## Local Development
-
+## Scripts
 ```bash
-# 1. Install dependencies
 npm install
-
-# 2. Optional: configure Firebase credentials
-cp .env.example .env
-
-# 3. Start dev server
 npm run dev
-
-# 4. Build for production
+npm run lint
+npm run test
 npm run build
-```
-
----
-
-## Verification
-
-```bash
-npm run verify
 ```

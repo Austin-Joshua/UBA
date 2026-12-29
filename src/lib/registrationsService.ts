@@ -9,22 +9,34 @@ import {
   updateDoc,
   deleteDoc,
 } from 'firebase/firestore';
-import { DEFAULT_UPCOMING_EVENT, type UbaEventConfig } from '../data/ubaConfig';
+import {
+  DEFAULT_GRAMATHON_CONFIG,
+  type GramathonEventConfig,
+} from '../data/ubaConfig';
 import { getFirebaseDb, isFirebaseConfigured } from './firebase';
 
-export interface EventRegistration {
-  id: string;
-  passId: string;
-  eventId: string;
-  eventTitle: string;
+export interface TeamMemberInput {
   name: string;
   email: string;
-  mobile: string;
+  phone: string;
   rollNumber: string;
   department: string;
   year: string;
-  category: string;
-  notes?: string;
+}
+
+export interface GramathonTeamRegistration {
+  id: string;
+  teamId: string; // e.g., GRM27-XXXXXX
+  eventId: string;
+  eventName: string;
+  teamName: string;
+  domainId: string;
+  domainTitle: string;
+  problemSummary?: string;
+  leader: TeamMemberInput;
+  members: TeamMemberInput[]; // 1 to 3 additional members => total team size 2-4
+  teamSize: number;
+  commitmentAccepted: boolean;
   qrCredentialId: string;
   qrHash: string;
   checkedIn: boolean;
@@ -33,26 +45,28 @@ export interface EventRegistration {
   createdAt: string;
 }
 
-export interface CreateRegistrationInput {
-  name: string;
-  email: string;
-  mobile: string;
-  rollNumber: string;
-  department: string;
-  year: string;
-  category: string;
-  notes?: string;
-  event?: UbaEventConfig;
+export interface CreateTeamRegistrationInput {
+  teamName: string;
+  domainId: string;
+  domainTitle: string;
+  problemSummary?: string;
+  leader: TeamMemberInput;
+  members: TeamMemberInput[];
+  commitmentAccepted: boolean;
+  event?: GramathonEventConfig;
 }
 
-const REGISTRATIONS_KEY = 'uba_event_registrations_v1';
-const EVENT_CONFIG_KEY = 'uba_upcoming_event_config_v1';
-const SYNC_CHANNEL = 'uba_registrations_sync_v1';
-const FIRESTORE_REGISTRATIONS = 'uba_event_registrations';
-const FIRESTORE_CONFIG_COLLECTION = 'uba_config';
-const FIRESTORE_EVENT_DOC = 'upcoming_event';
+export const REGISTRATIONS_COLLECTION = 'gramathon_team_registrations';
+export const CONFIG_COLLECTION = 'uba_config';
+export const GRAMATHON_CONFIG_DOC = 'gramathon_27';
+const SYNC_CHANNEL = 'uba_gramathon_sync_v1';
 
-function readLocal<T>(key: string, fallback: T): T {
+// Read-only local cache ONLY for offline viewing / admin UI responsiveness.
+// Never represented as a central multi-user database.
+const CACHE_KEY = 'uba_gramathon_registrations_cache_v1';
+const CONFIG_CACHE_KEY = 'uba_gramathon_config_cache_v1';
+
+function readCache<T>(key: string, fallback: T): T {
   try {
     const raw = localStorage.getItem(key);
     if (!raw) return fallback;
@@ -62,11 +76,11 @@ function readLocal<T>(key: string, fallback: T): T {
   }
 }
 
-function writeLocal<T>(key: string, value: T): void {
+function writeCache<T>(key: string, value: T): void {
   try {
     localStorage.setItem(key, JSON.stringify(value));
   } catch {
-    // Ignore storage quota issues
+    // Ignore quota errors
   }
 }
 
@@ -82,12 +96,21 @@ function broadcastSync(): void {
   }
 }
 
-function generateId(prefix: string): string {
-  const random =
-    typeof crypto !== 'undefined' && crypto.randomUUID
-      ? crypto.randomUUID().replace(/-/g, '').slice(0, 10)
-      : Math.random().toString(36).slice(2, 12);
-  return `${prefix}_${random}`;
+function generateCode(length = 6): string {
+  const alphabet = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  let out = '';
+  if (typeof crypto !== 'undefined' && crypto.getRandomValues) {
+    const bytes = new Uint8Array(length);
+    crypto.getRandomValues(bytes);
+    for (let i = 0; i < length; i++) {
+      out += alphabet[bytes[i] % alphabet.length];
+    }
+    return out;
+  }
+  for (let i = 0; i < length; i++) {
+    out += alphabet[Math.floor(Math.random() * alphabet.length)];
+  }
+  return out;
 }
 
 export async function sha256Hex(input: string): Promise<string> {
@@ -106,46 +129,131 @@ export async function sha256Hex(input: string): Promise<string> {
   return (h >>> 0).toString(16).padStart(8, '0');
 }
 
-export function buildEventQrPayload(reg: EventRegistration): string {
+export function buildTeamQrPayload(reg: GramathonTeamRegistration): string {
   return JSON.stringify({
-    v: 1,
+    v: 2,
     org: 'UBA-RIT',
-    eventId: reg.eventId,
-    passId: reg.passId,
+    event: reg.eventId,
+    teamId: reg.teamId,
     credentialId: reg.qrCredentialId,
-    roll: reg.rollNumber || undefined,
+    teamSize: reg.teamSize,
     hash: reg.qrHash,
   });
 }
 
-export async function createEventRegistration(
-  input: CreateRegistrationInput
-): Promise<EventRegistration> {
+export function validateTeamSubmission(input: CreateTeamRegistrationInput): string | null {
+  const cleanTeam = input.teamName.trim();
+  if (cleanTeam.length < 3) {
+    return 'Team name must be at least 3 characters.';
+  }
+  if (!input.domainId.trim()) {
+    return 'Please select a GRAMATHON ’27 domain.';
+  }
+  if (!input.commitmentAccepted) {
+    return 'Please confirm the registration commitment notice before submitting.';
+  }
+
+  const totalMembers = 1 + input.members.length;
+  if (totalMembers < 2 || totalMembers > 4) {
+    return 'Teams must have between 2 and 4 members (including the Team Leader).';
+  }
+
+  const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  const phoneRe = /^[+\d][\d\s-]{8,14}$/;
+
+  const allMembers: TeamMemberInput[] = [input.leader, ...input.members];
+  const seenEmails = new Set<string>();
+
+  for (let i = 0; i < allMembers.length; i++) {
+    const m = allMembers[i];
+    const label = i === 0 ? 'Team Leader' : `Member ${i + 1}`;
+    if (!m.name.trim()) return `${label}: Full name is required.`;
+    if (!emailRe.test(m.email.trim())) return `${label}: Enter a valid email address.`;
+    if (!phoneRe.test(m.phone.trim())) return `${label}: Enter a valid phone number.`;
+    if (!m.department.trim()) return `${label}: Department is required.`;
+    if (!m.year.trim()) return `${label}: Year of study is required.`;
+
+    const normalizedEmail = m.email.trim().toLowerCase();
+    if (seenEmails.has(normalizedEmail)) {
+      return `Duplicate email inside the team (${normalizedEmail}). Each member must use a unique email.`;
+    }
+    seenEmails.add(normalizedEmail);
+  }
+
+  return null;
+}
+
+export async function createTeamRegistration(
+  input: CreateTeamRegistrationInput
+): Promise<GramathonTeamRegistration> {
+  const validationError = validateTeamSubmission(input);
+  if (validationError) {
+    throw new Error(validationError);
+  }
+
+  const db = getFirebaseDb();
+  if (!isFirebaseConfigured || !db) {
+    throw new Error(
+      'Registration database (Firebase Firestore) is not configured. Contact the UBA RIT chapter administrator.'
+    );
+  }
+
   const event = input.event ?? getLocalEventConfig();
-  const id = generateId('reg');
-  const qrCredentialId = generateId('cred').toUpperCase();
-  const cleanRoll = input.rollNumber.trim().toUpperCase();
-  const suffix = qrCredentialId.slice(-5);
-  const passId = cleanRoll ? `UBA-${cleanRoll}-${suffix}` : `UBA-${suffix}`;
+  const normalizedTeamName = input.teamName.trim().toLowerCase();
+  const normalizedLeaderEmail = input.leader.email.trim().toLowerCase();
+
+  // Deterministic document key per leader email prevents duplicate leader registrations atomically
+  const leaderKeyHash = await sha256Hex(`${event.id}:leader:${normalizedLeaderEmail}`);
+  const id = `team_${leaderKeyHash.slice(0, 16)}`;
+
+  // Best-effort duplicate check against existing cache / Firestore if readable by client
+  const existingLocal = readCache<GramathonTeamRegistration[]>(CACHE_KEY, []);
+  const dupLocal = existingLocal.find(
+    (r) =>
+      r.teamName.trim().toLowerCase() === normalizedTeamName ||
+      r.leader.email.trim().toLowerCase() === normalizedLeaderEmail
+  );
+  if (dupLocal) {
+    throw new Error(
+      'A team with this name or Team Leader email has already been submitted.'
+    );
+  }
+
+  const code = generateCode(6);
+  const teamId = `GRM27-${code}`;
+  const qrCredentialId = `CRED-${generateCode(8)}`;
   const createdAt = new Date().toISOString();
 
+  const normalizeMember = (m: TeamMemberInput): TeamMemberInput => ({
+    name: m.name.trim(),
+    email: m.email.trim().toLowerCase(),
+    phone: m.phone.trim(),
+    rollNumber: m.rollNumber.trim().toUpperCase(),
+    department: m.department.trim(),
+    year: m.year.trim(),
+  });
+
+  const leader = normalizeMember(input.leader);
+  const members = input.members.map(normalizeMember);
+  const teamSize = 1 + members.length;
+
   const qrHash = await sha256Hex(
-    `uba-rit:${event.id}:${passId}:${qrCredentialId}:${input.email.trim().toLowerCase()}:${createdAt}`
+    `uba-rit:${event.id}:${teamId}:${qrCredentialId}:${leader.email}:${createdAt}`
   );
 
-  const registration: EventRegistration = {
+  const registration: GramathonTeamRegistration = {
     id,
-    passId,
+    teamId,
     eventId: event.id,
-    eventTitle: event.title,
-    name: input.name.trim(),
-    email: input.email.trim().toLowerCase(),
-    mobile: input.mobile.trim(),
-    rollNumber: cleanRoll,
-    department: input.department.trim(),
-    year: input.year.trim(),
-    category: input.category.trim(),
-    notes: input.notes?.trim() || '',
+    eventName: event.name,
+    teamName: input.teamName.trim(),
+    domainId: input.domainId,
+    domainTitle: input.domainTitle,
+    problemSummary: input.problemSummary?.trim() || '',
+    leader,
+    members,
+    teamSize,
+    commitmentAccepted: true,
     qrCredentialId,
     qrHash,
     checkedIn: false,
@@ -154,133 +262,108 @@ export async function createEventRegistration(
     createdAt,
   };
 
-  // Always save locally so the user & same-browser admin see instant results
-  const existing = readLocal<EventRegistration[]>(REGISTRATIONS_KEY, []);
-  writeLocal(REGISTRATIONS_KEY, [registration, ...existing]);
-  broadcastSync();
-
-  // Sync to Firestore when configured
-  const db = getFirebaseDb();
-  if (db) {
-    try {
-      await setDoc(doc(db, FIRESTORE_REGISTRATIONS, registration.id), registration);
-    } catch (err) {
-      console.warn('Firestore sync failed; registration kept locally.', err);
+  try {
+    await setDoc(doc(db, REGISTRATIONS_COLLECTION, registration.id), registration);
+  } catch (err: unknown) {
+    const codeStr =
+      err && typeof err === 'object' && 'code' in err && typeof err.code === 'string'
+        ? err.code
+        : '';
+    if (codeStr === 'permission-denied') {
+      throw new Error(
+        'This Team Leader email may already be registered, or Firestore rules rejected the submission.'
+      );
     }
+    throw new Error(
+      'Unable to persist team registration to Firebase Firestore. Please check your connection and try again.'
+    );
   }
 
+  writeCache(CACHE_KEY, [registration, ...existingLocal]);
+  broadcastSync();
   return registration;
 }
 
-export async function listEventRegistrations(): Promise<EventRegistration[]> {
+export async function listTeamRegistrations(): Promise<GramathonTeamRegistration[]> {
   const db = getFirebaseDb();
-  if (db) {
-    try {
-      const q = query(
-        collection(db, FIRESTORE_REGISTRATIONS),
-        orderBy('createdAt', 'desc')
-      );
-      const snap = await getDocs(q);
-      const remote = snap.docs.map((d) => d.data() as EventRegistration);
-      writeLocal(REGISTRATIONS_KEY, remote);
-      return remote;
-    } catch {
-      // Fallback to local cache
-    }
+  if (!db) {
+    throw new Error('Firebase Firestore is not configured.');
   }
-  return readLocal<EventRegistration[]>(REGISTRATIONS_KEY, []);
+  const q = query(collection(db, REGISTRATIONS_COLLECTION), orderBy('createdAt', 'desc'));
+  const snap = await getDocs(q);
+  const remote = snap.docs.map((d) => d.data() as GramathonTeamRegistration);
+  writeCache(CACHE_KEY, remote);
+  return remote;
 }
 
-export function subscribeEventRegistrations(
-  callback: (items: EventRegistration[]) => void
+export function subscribeTeamRegistrations(
+  callback: (items: GramathonTeamRegistration[]) => void,
+  onError?: (err: Error) => void
 ): () => void {
-  // Initial emission from local cache
-  callback(readLocal<EventRegistration[]>(REGISTRATIONS_KEY, []));
-
   const db = getFirebaseDb();
-  let unsubFirestore: (() => void) | null = null;
-  if (db) {
-    const q = query(
-      collection(db, FIRESTORE_REGISTRATIONS),
-      orderBy('createdAt', 'desc')
-    );
-    unsubFirestore = onSnapshot(
-      q,
-      (snap) => {
-        const items = snap.docs.map((d) => d.data() as EventRegistration);
-        writeLocal(REGISTRATIONS_KEY, items);
-        callback(items);
-      },
-      () => {
-        callback(readLocal<EventRegistration[]>(REGISTRATIONS_KEY, []));
-      }
-    );
+  if (!db) {
+    callback([]);
+    onError?.(new Error('Firebase Firestore is not configured.'));
+    return () => {};
   }
 
-  let channel: BroadcastChannel | null = null;
-  try {
-    if (typeof BroadcastChannel !== 'undefined') {
-      channel = new BroadcastChannel(SYNC_CHANNEL);
-      channel.onmessage = () => {
-        callback(readLocal<EventRegistration[]>(REGISTRATIONS_KEY, []));
-      };
+  const q = query(collection(db, REGISTRATIONS_COLLECTION), orderBy('createdAt', 'desc'));
+  const unsubFirestore = onSnapshot(
+    q,
+    (snap) => {
+      const items = snap.docs.map((d) => d.data() as GramathonTeamRegistration);
+      writeCache(CACHE_KEY, items);
+      callback(items);
+    },
+    () => {
+      onError?.(new Error('Unable to read registrations from Firestore. Verify admin sign-in and Firestore rules.'));
+      callback(readCache<GramathonTeamRegistration[]>(CACHE_KEY, []));
     }
-  } catch {
-    // Ignore
-  }
-
-  const onStorage = (e: StorageEvent) => {
-    if (e.key === REGISTRATIONS_KEY) {
-      callback(readLocal<EventRegistration[]>(REGISTRATIONS_KEY, []));
-    }
-  };
-  window.addEventListener('storage', onStorage);
+  );
 
   return () => {
-    unsubFirestore?.();
-    channel?.close();
-    window.removeEventListener('storage', onStorage);
+    unsubFirestore();
   };
 }
 
-export async function verifyAndCheckInPass(
+export async function verifyAndCheckInTeam(
   rawInput: string,
   adminEmail: string
 ): Promise<{
   ok: boolean;
   status: 'checked_in' | 'already_checked_in' | 'not_found' | 'invalid';
   message: string;
-  registration?: EventRegistration;
+  registration?: GramathonTeamRegistration;
 }> {
   const trimmed = rawInput.trim();
   if (!trimmed) {
-    return { ok: false, status: 'invalid', message: 'Empty QR code or Pass ID.' };
+    return { ok: false, status: 'invalid', message: 'Empty QR payload or Team ID.' };
   }
 
-  let passIdQuery = trimmed.toUpperCase();
+  let teamIdQuery = trimmed.toUpperCase();
   let hashQuery: string | null = null;
   let credQuery: string | null = null;
 
   try {
     const parsed = JSON.parse(trimmed) as {
-      passId?: string;
+      teamId?: string;
       hash?: string;
       credentialId?: string;
     };
     if (parsed && typeof parsed === 'object') {
-      if (parsed.passId) passIdQuery = parsed.passId.toUpperCase();
+      if (parsed.teamId) teamIdQuery = parsed.teamId.toUpperCase();
       if (parsed.hash) hashQuery = parsed.hash;
       if (parsed.credentialId) credQuery = parsed.credentialId.toUpperCase();
     }
   } catch {
-    // Treat as direct Pass ID lookup
+    // Plain Team ID lookup
   }
 
-  const list = await listEventRegistrations();
+  const list = await listTeamRegistrations();
   const match = list.find(
     (r) =>
-      r.passId.toUpperCase() === passIdQuery ||
-      r.qrCredentialId.toUpperCase() === passIdQuery ||
+      r.teamId.toUpperCase() === teamIdQuery ||
+      r.qrCredentialId.toUpperCase() === teamIdQuery ||
       (credQuery && r.qrCredentialId.toUpperCase() === credQuery)
   );
 
@@ -288,7 +371,7 @@ export async function verifyAndCheckInPass(
     return {
       ok: false,
       status: 'not_found',
-      message: 'No registration found for this QR pass or Pass ID.',
+      message: 'No team registration found for this QR code or Team ID.',
     };
   }
 
@@ -304,78 +387,69 @@ export async function verifyAndCheckInPass(
     return {
       ok: false,
       status: 'already_checked_in',
-      message: `${match.name} (${match.passId}) was already checked in.`,
+      message: `${match.teamName} (${match.teamId}) was already checked in.`,
       registration: match,
     };
   }
 
+  const db = getFirebaseDb();
+  if (!db) {
+    throw new Error('Firebase Firestore is not configured.');
+  }
+
   const checkedInAt = new Date().toISOString();
-  const updated: EventRegistration = {
+  await updateDoc(doc(db, REGISTRATIONS_COLLECTION, match.id), {
+    checkedIn: true,
+    checkedInAt,
+    checkedInBy: adminEmail,
+  });
+
+  const updated: GramathonTeamRegistration = {
     ...match,
     checkedIn: true,
     checkedInAt,
     checkedInBy: adminEmail,
   };
-
-  const nextList = list.map((r) => (r.id === match.id ? updated : r));
-  writeLocal(REGISTRATIONS_KEY, nextList);
+  writeCache(
+    CACHE_KEY,
+    list.map((r) => (r.id === match.id ? updated : r))
+  );
   broadcastSync();
-
-  const db = getFirebaseDb();
-  if (db) {
-    try {
-      await updateDoc(doc(db, FIRESTORE_REGISTRATIONS, match.id), {
-        checkedIn: true,
-        checkedInAt,
-        checkedInBy: adminEmail,
-      });
-    } catch {
-      // Keep local update
-    }
-  }
 
   return {
     ok: true,
     status: 'checked_in',
-    message: `Verified & checked in ${updated.name} (${updated.passId}).`,
+    message: `Checked in ${updated.teamName} (${updated.teamId}) · ${updated.teamSize} members.`,
     registration: updated,
   };
 }
 
-export async function removeEventRegistration(id: string): Promise<void> {
-  const list = readLocal<EventRegistration[]>(REGISTRATIONS_KEY, []);
-  writeLocal(
-    REGISTRATIONS_KEY,
+export async function removeTeamRegistration(id: string): Promise<void> {
+  const db = getFirebaseDb();
+  if (!db) {
+    throw new Error('Firebase Firestore is not configured.');
+  }
+  await deleteDoc(doc(db, REGISTRATIONS_COLLECTION, id));
+  const list = readCache<GramathonTeamRegistration[]>(CACHE_KEY, []);
+  writeCache(
+    CACHE_KEY,
     list.filter((r) => r.id !== id)
   );
   broadcastSync();
+}
 
+export function getLocalEventConfig(): GramathonEventConfig {
+  return readCache<GramathonEventConfig>(CONFIG_CACHE_KEY, DEFAULT_GRAMATHON_CONFIG);
+}
+
+export async function saveEventConfig(config: GramathonEventConfig): Promise<void> {
   const db = getFirebaseDb();
-  if (db) {
-    try {
-      await deleteDoc(doc(db, FIRESTORE_REGISTRATIONS, id));
-    } catch {
-      // Ignore
-    }
+  if (!db) {
+    throw new Error('Firebase Firestore is not configured.');
   }
-}
-
-export function getLocalEventConfig(): UbaEventConfig {
-  return readLocal<UbaEventConfig>(EVENT_CONFIG_KEY, DEFAULT_UPCOMING_EVENT);
-}
-
-export async function saveEventConfig(config: UbaEventConfig): Promise<void> {
-  writeLocal(EVENT_CONFIG_KEY, config);
+  await setDoc(doc(db, CONFIG_COLLECTION, GRAMATHON_CONFIG_DOC), config);
+  writeCache(CONFIG_CACHE_KEY, config);
   broadcastSync();
-
-  const db = getFirebaseDb();
-  if (db) {
-    try {
-      await setDoc(doc(db, FIRESTORE_CONFIG_COLLECTION, FIRESTORE_EVENT_DOC), config);
-    } catch {
-      // Ignore
-    }
-  }
 }
 
 export { isFirebaseConfigured };
