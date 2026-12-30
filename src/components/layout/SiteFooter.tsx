@@ -15,7 +15,7 @@ const CURRENT_YEAR = new Date().getFullYear();
 
 export default function SiteFooter() {
   return (
-    <footer className="mt-auto bg-forest-deep text-cream border-t border-gold/25 pb-20 md:pb-0">
+    <footer className="mt-auto bg-forest-deep text-cream border-t border-gold/25 pb-24 lg:pb-0">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           {/* Hidden Admin Gate trigger: 5 rapid taps or 1.5s hold */}

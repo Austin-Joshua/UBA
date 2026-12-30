@@ -68,16 +68,16 @@ export default function Navbar() {
         initial={{ y: -72, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
         transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-        className={`fixed top-0 inset-x-0 z-50 safe-area-top transition-all duration-200 ${
+        className={`fixed top-0 inset-x-0 z-50 safe-area-top transition-colors duration-200 ${
           solidHeader
-            ? 'bg-forest/92 backdrop-blur-xl border-b border-gold/25 shadow-lg shadow-charcoal/20'
+            ? 'bg-forest/95 backdrop-blur-xl border-b border-gold/25 shadow-lg shadow-charcoal/20'
             : 'bg-gradient-to-b from-forest/85 via-forest/45 to-transparent'
         }`}
       >
         <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
-          <div className="flex md:grid md:grid-cols-[1fr_auto_1fr] items-center justify-between h-16 md:h-[72px] gap-3">
-            {/* Left: UBA -> RIT Brand Lockup */}
-            <div className="flex items-center min-w-0 md:justify-self-start">
+          <div className="flex lg:grid lg:grid-cols-[1fr_auto_1fr] items-center justify-between h-16 lg:h-[72px] gap-3">
+            {/* Left: UBA Brand Lockup */}
+            <div className="flex items-center min-w-0 lg:justify-self-start">
               <Link
                 to="/"
                 aria-label="Unnat Bharat Abhiyan RIT Home"
@@ -87,10 +87,10 @@ export default function Navbar() {
               </Link>
             </div>
 
-            {/* Center: Floating Frosted Capsule Navbar */}
+            {/* Center: Floating Frosted Capsule Navbar (lg+ to avoid 768px overlap) */}
             <nav
               aria-label="Primary navigation"
-              className="hidden md:flex items-center gap-1 rounded-full border border-cream/20 bg-forest-deep/75 backdrop-blur-xl px-1.5 py-1 shadow-[0_8px_28px_rgba(0,0,0,0.28),inset_0_1px_1px_rgba(255,255,255,0.16)] md:justify-self-center"
+              className="hidden lg:flex items-center gap-1 rounded-full border border-cream/20 bg-forest-deep/75 backdrop-blur-xl px-1.5 py-1 shadow-[0_8px_28px_rgba(0,0,0,0.28),inset_0_1px_1px_rgba(255,255,255,0.16)] lg:justify-self-center"
             >
               {DESKTOP_LINKS.map((item) => {
                 const active = isRouteActive(pathname, item.to);
@@ -153,10 +153,10 @@ export default function Navbar() {
         </div>
       </motion.header>
 
-      {/* Mobile Floating Bottom Capsule Dock (all internal pages) */}
+      {/* Mobile & Tablet Floating Bottom Capsule Dock (all internal pages) */}
       <nav
         aria-label="Mobile navigation"
-        className="md:hidden fixed bottom-3 inset-x-2 z-40 rounded-full border border-gold/30 bg-forest-deep/92 backdrop-blur-xl shadow-[0_12px_32px_rgba(0,0,0,0.45)] safe-area-bottom"
+        className="lg:hidden fixed bottom-3 inset-x-2 z-40 rounded-full border border-gold/30 bg-forest-deep/95 backdrop-blur-xl shadow-[0_12px_32px_rgba(0,0,0,0.45)] safe-area-bottom"
       >
         <div className="grid grid-cols-6 px-1 py-1">
           {MOBILE_LINKS.map((item) => {

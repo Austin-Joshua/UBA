@@ -218,6 +218,24 @@
     color: #F2EAD7;
   }
 
+  /* Keep Tailwind text-cream/<opacity> utilities readable warm ivory in Dark Mode
+     (since --rgb-cream flips to dark forest for bg-cream page backgrounds) */
+  .dark .text-cream\/90 { color: rgba(242, 234, 215, 0.90); }
+  .dark .text-cream\/85 { color: rgba(242, 234, 215, 0.85); }
+  .dark .text-cream\/82 { color: rgba(242, 234, 215, 0.82); }
+  .dark .text-cream\/80 { color: rgba(242, 234, 215, 0.80); }
+  .dark .text-cream\/78 { color: rgba(242, 234, 215, 0.78); }
+  .dark .text-cream\/75 { color: rgba(242, 234, 215, 0.75); }
+  .dark .text-cream\/72 { color: rgba(242, 234, 215, 0.72); }
+  .dark .text-cream\/70 { color: rgba(242, 234, 215, 0.70); }
+  .dark .text-cream\/65 { color: rgba(242, 234, 215, 0.65); }
+  .dark .text-cream\/60 { color: rgba(242, 234, 215, 0.60); }
+  .dark .text-cream\/55 { color: rgba(242, 234, 215, 0.55); }
+  .dark .hover\:text-cream:hover { color: #F2EAD7; }
+  .dark .border-cream\/20 { border-color: rgba(242, 234, 215, 0.22); }
+  .dark .border-cream\/30 { border-color: rgba(242, 234, 215, 0.32); }
+  .dark .border-cream\/35 { border-color: rgba(242, 234, 215, 0.36); }
+
   /* Ensure gold buttons always have dark readable ink in both themes */
   .bg-gold {
     color: #0F2B22;
