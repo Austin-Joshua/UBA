@@ -21,12 +21,9 @@ export default function BrandLogos({
 }: BrandLogosProps) {
   const { isDark } = useTheme();
   const isLightSurface = textTone === 'auto' && !isDark;
-  // On dark green surfaces (header & footer), always use the transparent white-text RIT logo
-  // with NO white background badge so it blends seamlessly in both Light and Dark modes.
-  const ritLogoSrc = getRitLogoForSurface(
-    textTone === 'light' ? 'dark' : 'auto',
-    isDark
-  );
+  // Keep the header & footer background deep forest green (#0F3528) in both modes,
+  // while switching the RIT logo to black-text in Light Mode and white-text in Dark Mode.
+  const ritLogoSrc = getRitLogoForSurface('auto', isDark);
 
   // Gold brand wordmark in both themes (high-contrast gold-ink on light surface, luminous gold on dark green)
   const ubaWordmarkClass = isLightSurface ? 'text-[#9A6E14]' : 'text-[#E3BC61]';
