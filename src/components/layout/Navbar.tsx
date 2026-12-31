@@ -37,10 +37,8 @@ function isRouteActive(pathname: string, to: string): boolean {
 }
 
 /**
- * Adaptive Navbar:
- * - Light Mode: warm cream surface (#F7F5EC) with black-text RIT logo.
- * - Dark Mode: deep forest green surface (#0F3528) with white-text RIT logo.
- * Includes Cmd+K / Ctrl+K Quick Search command palette trigger.
+ * Persistent Deep Forest Green Navbar (in BOTH Light & Dark modes)
+ * with Cmd+K / Ctrl+K Quick Search command palette trigger.
  */
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
@@ -90,13 +88,13 @@ export default function Navbar() {
         transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
         className={`fixed top-0 inset-x-0 z-50 safe-area-top border-b transition-colors duration-200 ${
           scrolled
-            ? 'bg-[#F0ECE0]/95 dark:bg-[#092118]/95 backdrop-blur-xl border-[#C84B31]/40 dark:border-[#C84B31]/75 shadow-lg shadow-black/10 dark:shadow-black/30'
-            : 'bg-[#F7F5EC]/95 dark:bg-[#0F3528]/95 backdrop-blur-lg border-[#0F3528]/15 dark:border-[#C84B31]/55 shadow-sm dark:shadow-md dark:shadow-black/20'
+            ? 'bg-[#092118]/95 backdrop-blur-xl border-[#C84B31]/75 shadow-lg shadow-black/30'
+            : 'bg-[#0F3528]/95 backdrop-blur-lg border-[#C84B31]/55 shadow-md shadow-black/20'
         }`}
       >
         <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
           <div className="flex lg:grid lg:grid-cols-[1fr_auto_1fr] items-center justify-between h-16 lg:h-[72px] gap-2 sm:gap-3">
-            {/* Left: Stable UBA Emblem + Gold Unnat Bharat Abhiyan + Theme-adaptive RIT Logo */}
+            {/* Left: Stable UBA Emblem + Gold Unnat Bharat Abhiyan + White-text RIT Logo */}
             <div className="flex items-center min-w-0 lg:justify-self-start">
               <Link
                 to="/"
@@ -107,14 +105,14 @@ export default function Navbar() {
                 aria-label="Unnat Bharat Abhiyan Home"
                 className="flex items-center min-w-0 rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4A847]"
               >
-                <BrandLogos variant="navbar" textTone="auto" />
+                <BrandLogos variant="navbar" textTone="light" />
               </Link>
             </div>
 
             {/* Center: Floating Capsule Navigation (lg+) */}
             <nav
               aria-label="Primary navigation"
-              className="hidden lg:flex items-center gap-1 rounded-full border border-[#0F3528]/15 dark:border-[#C84B31]/45 bg-[#EAE5D6]/90 dark:bg-[#092118]/80 backdrop-blur-xl px-1.5 py-1 lg:justify-self-center shadow-[0_4px_16px_rgba(15,53,40,0.08)] dark:shadow-[0_6px_20px_rgba(0,0,0,0.28)]"
+              className="hidden lg:flex items-center gap-1 rounded-full border border-[#C84B31]/45 bg-[#092118]/80 backdrop-blur-xl px-1.5 py-1 lg:justify-self-center shadow-[0_6px_20px_rgba(0,0,0,0.28)]"
             >
               {DESKTOP_LINKS.map((item) => {
                 const active = isRouteActive(pathname, item.to);
@@ -126,7 +124,7 @@ export default function Navbar() {
                     className={`relative rounded-full px-3 xl:px-4 py-1.5 text-xs xl:text-sm font-medium whitespace-nowrap transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4A847] ${
                       active
                         ? 'text-[#092118] font-bold'
-                        : 'text-[#1E2D25]/85 hover:text-[#0F3528] dark:text-[#F5EBD5]/90 dark:hover:text-[#E3BC61]'
+                        : 'text-[#F5EBD5]/90 hover:text-[#E3BC61]'
                     }`}
                   >
                     {active && (
@@ -150,10 +148,10 @@ export default function Navbar() {
                 aria-label="Quick search"
                 title="Quick search (⌘K)"
                 data-testid="quick-search-trigger"
-                className="h-9 sm:h-10 rounded-full border border-[#0F3528]/20 dark:border-[#D4A847]/45 bg-[#EAE5D6]/90 dark:bg-[#092118]/80 hover:bg-[#DFD9C7] dark:hover:bg-[#164233] hover:border-[#C84B31] text-[#0F3528] dark:text-[#E3BC61] px-2.5 xl:px-3 inline-flex items-center gap-1.5 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4A847]"
+                className="h-9 sm:h-10 rounded-full border border-[#D4A847]/45 bg-[#092118]/80 hover:bg-[#164233] hover:border-[#C84B31] text-[#E3BC61] px-2.5 xl:px-3 inline-flex items-center gap-1.5 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4A847]"
               >
                 <MagnifyingGlass className="w-4 h-4" weight="bold" />
-                <span className="hidden xl:inline font-mono text-[10px] text-[#0F3528]/70 dark:text-[#F5EBD5]/80">⌘K</span>
+                <span className="hidden xl:inline font-mono text-[10px] text-[#F5EBD5]/80">⌘K</span>
               </button>
               <ThemeToggle />
               <MagneticWrap strength={3}>
@@ -183,10 +181,10 @@ export default function Navbar() {
         </div>
       </motion.header>
 
-      {/* Mobile & Tablet Floating Bottom Capsule Dock */}
+      {/* Mobile & Tablet Floating Deep-Green Bottom Capsule Dock */}
       <nav
         aria-label="Mobile navigation"
-        className="lg:hidden fixed bottom-3 inset-x-2 z-40 rounded-full border border-[#0F3528]/20 dark:border-[#C84B31]/55 bg-[#F7F5EC]/95 dark:bg-[#0F3528]/95 text-[#1E2D25] dark:text-[#F5EBD5] backdrop-blur-xl shadow-[0_12px_32px_rgba(15,53,40,0.18)] dark:shadow-[0_12px_32px_rgba(0,0,0,0.36)] safe-area-bottom"
+        className="lg:hidden fixed bottom-3 inset-x-2 z-40 rounded-full border border-[#C84B31]/55 bg-[#0F3528]/95 text-[#F5EBD5] backdrop-blur-xl shadow-[0_12px_32px_rgba(0,0,0,0.36)] safe-area-bottom"
       >
         <div className="grid grid-cols-6 px-1 py-1">
           {MOBILE_LINKS.map((item) => {
@@ -198,9 +196,7 @@ export default function Navbar() {
                 to={item.to}
                 aria-current={active ? 'page' : undefined}
                 className={`relative min-h-[46px] rounded-full flex flex-col items-center justify-center gap-0.5 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4A847] ${
-                  active
-                    ? 'text-[#092118] font-bold'
-                    : 'text-[#1E2D25]/80 hover:text-[#0F3528] dark:text-[#F5EBD5]/90 dark:hover:text-[#E3BC61]'
+                  active ? 'text-[#092118] font-bold' : 'text-[#F5EBD5]/90 hover:text-[#E3BC61]'
                 }`}
               >
                 {active && (

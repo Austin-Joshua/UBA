@@ -7,7 +7,7 @@ interface ThemeToggleProps {
 }
 
 /**
- * Accessible Light / Dark mode toggle button styled for adaptive light/dark navbar.
+ * Accessible Light / Dark mode toggle button styled for the deep forest green navbar.
  */
 export default function ThemeToggle({ className = '' }: ThemeToggleProps) {
   const { isDark, toggleTheme } = useTheme();
@@ -21,7 +21,7 @@ export default function ThemeToggle({ className = '' }: ThemeToggleProps) {
       aria-pressed={isDark}
       title={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
       data-testid="theme-toggle"
-      className={`group relative h-9 w-9 sm:h-10 sm:w-10 rounded-full border border-[#0F3528]/20 dark:border-[#D4A847]/55 bg-[#EAE5D6]/90 dark:bg-[#092118]/80 hover:bg-[#DFD9C7] dark:hover:bg-[#164233] hover:border-[#C84B31] text-[#0F3528] dark:text-[#E3BC61] inline-flex items-center justify-center shadow-sm transition-colors active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4A847] ${className}`.trim()}
+      className={`group relative h-9 w-9 sm:h-10 sm:w-10 rounded-full border border-[#D4A847]/55 bg-[#092118]/80 hover:bg-[#164233] hover:border-[#C84B31] text-[#E3BC61] inline-flex items-center justify-center shadow-sm transition-colors active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4A847] ${className}`.trim()}
     >
       <motion.span
         key={isDark ? 'moon' : 'sun'}
