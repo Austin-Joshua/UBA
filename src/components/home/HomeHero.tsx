@@ -4,14 +4,13 @@ import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion
 import { ArrowRight } from '@phosphor-icons/react';
 import { StaggerRevealHeading } from '../ui/EditorialMotion';
 import { MagneticWrap } from '../ui/MotionPrimitives';
-import ParticleDisintegrateImage from '../ui/ParticleDisintegrateImage';
 import { UBA_IDENTITY } from '../../data/ubaConfig';
 import { LIVING_ROOTS_MOTION } from '../../design/tokens';
 
 /**
  * Dynamic full-fit UBA Institutional Hero.
  * Sizes gracefully to every viewport (`min-h-[calc(100svh-4rem)] lg:min-h-[calc(100svh-4.5rem)]`)
- * with crisp full-bleed `object-cover object-center` framing — zero awkward cropping or cutoff.
+ * with crisp full-bleed `object-cover object-center` artwork and smooth scroll-linked scale.
  */
 export default function HomeHero() {
   const heroRef = useRef<HTMLElement>(null);
@@ -30,7 +29,7 @@ export default function HomeHero() {
     >
       <div className="relative w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-          {/* Typography Column — NO introductory pill above headline */}
+          {/* Typography Column */}
           <div className="lg:col-span-6 space-y-5 text-center lg:text-left">
             <StaggerRevealHeading
               lines={['Rooted in Villages.', 'Committed to Community Development.']}
@@ -72,7 +71,7 @@ export default function HomeHero() {
             </motion.div>
           </div>
 
-          {/* Crisp Full-Fit Editorial Artwork Column — zero negative margin clipping */}
+          {/* Crisp Full-Fit Editorial Artwork Column */}
           <motion.div
             initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.97 }}
             animate={{ opacity: 1, scale: 1 }}
@@ -80,11 +79,11 @@ export default function HomeHero() {
             className="lg:col-span-6 w-full"
           >
             <div className="relative rounded-[1.75rem] sm:rounded-[2rem] overflow-hidden border border-stone shadow-2xl aspect-[16/9] w-full bg-[#0F3528]">
-              <ParticleDisintegrateImage
+              <motion.img
                 src="/images/uba-hero-art.jpg"
                 alt="Illustrative South Indian rural landscape at sunrise representing Unnat Bharat Abhiyan"
                 style={prefersReducedMotion ? undefined : { scale: bgScale }}
-                className="w-full h-full"
+                className="w-full h-full object-cover object-center will-change-transform"
               />
               <div
                 aria-hidden="true"

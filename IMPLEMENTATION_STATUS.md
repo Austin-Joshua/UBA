@@ -1,5 +1,10 @@
 # Implementation Status — UBA RIT Website
 
+## Current Status (Phase 12 — Local Refinement)
+- **Active Architecture:** Clean institutional UBA website (`/`, `/about`, `/events`, `/events/gramathon-27`, `/team`, `/gallery`, `/contact`) with external Google Forms registration placeholder (`GRAMATHON_REGISTRATION_URL` in `src/data/eventsCatalog.ts`), `⌘K` Quick Search (`CommandPalette.tsx`), `.ics` calendar helper (`calendarIcs.ts`), authentic-photo-only archive (`galleryArchive.ts`), and refined Canvas 2D particle disintegration (`ParticleDisintegrateImage.tsx` with `getCoverCropRect`, synchronized parallax wrapper, and phase state machine).
+- **Docs Updated:** `README.md`, `ARCHITECTURE.md`, `ROADMAP.md`, and `IMPLEMENTATION_STATUS.md` aligned with the current implementation.
+- **Historical Phases Below (Preserved for Audit Trail):**
+
 ## Verified Locally & Passing
 - **Visual Refinement & Experience Upgrade** completed & verified locally:
   - **3 Distinct Bespoke Illustrative Artworks** generated & placed in `public/images/` (`1344×756` each): `uba-hero-art.jpg` (`/` hero), `gramathon-card-art.jpg` (`/events` card), `gramathon-hero-art.jpg` (`/events/gramathon-27` hero).

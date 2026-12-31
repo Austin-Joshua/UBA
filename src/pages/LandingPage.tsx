@@ -127,7 +127,7 @@ export default function LandingPage() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, amount: 0.12 }}
                   transition={{ duration: 0.42, delay: idx * 0.04, ease: LIVING_ROOTS_MOTION.easeOut }}
-                  className="rounded-3xl bg-cream-elevated border border-stone hover:border-[#D4A847]/65 p-4 sm:p-6 flex flex-col gap-3 shadow-sm hover:shadow-md transition-all"
+                  className="rounded-3xl bg-cream-elevated border border-stone hover:border-[#D4A847]/65 p-4 sm:p-6 flex flex-col gap-3 shadow-sm hover:shadow-md transition-[border-color,box-shadow]"
                 >
                   <div className="flex items-center justify-between gap-2">
                     <div className="w-10 h-10 rounded-xl bg-[#0F3528] text-[#E3BC61] flex items-center justify-center flex-shrink-0">
@@ -170,7 +170,7 @@ export default function LandingPage() {
               <TiltCard maxTilt={1.5}>
                 <Link
                   to={featuredEvent.route}
-                  className="group grid grid-cols-1 md:grid-cols-12 rounded-3xl overflow-hidden bg-cream-surface border border-stone hover:border-[#C84B31]/60 dark:hover:border-[#D4A847]/65 shadow-sm hover:shadow-xl transition-all"
+                  className="group grid grid-cols-1 md:grid-cols-12 rounded-3xl overflow-hidden bg-cream-surface border border-stone hover:border-[#C84B31]/60 dark:hover:border-[#D4A847]/65 shadow-sm hover:shadow-xl transition-[border-color,box-shadow]"
                 >
                   <div className="md:col-span-5 aspect-[16/10] md:aspect-auto bg-[#092118] overflow-hidden">
                     <img
@@ -219,7 +219,7 @@ export default function LandingPage() {
                   <Link
                     key={item.to}
                     to={item.to}
-                    className="group rounded-2xl bg-cream-elevated border border-stone hover:border-[#D4A847]/65 p-5 flex flex-col justify-between gap-4 shadow-sm hover:shadow-md transition-all"
+                    className="group rounded-2xl bg-cream-elevated border border-stone hover:border-[#D4A847]/65 p-5 flex flex-col justify-between gap-4 shadow-sm hover:shadow-md transition-[border-color,box-shadow]"
                   >
                     <div className="space-y-2">
                       <Icon className="w-5 h-5 text-terracotta dark:text-gold" weight="duotone" />

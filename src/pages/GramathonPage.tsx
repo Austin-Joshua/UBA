@@ -23,18 +23,40 @@ import { downloadEventIcs } from '../utils/calendarIcs';
 import { LIVING_ROOTS_MOTION } from '../design/tokens';
 
 /**
- * Infinitus-inspired Event Detail Page (/events/gramathon-27).
- * - Split 2-column layout: Poster | Status pills, Title, Date/Venue card, Description, Highlight chips, CTA.
- * - Completed events swap Register Now for a Completed Event badge + Add to Calendar (.ics).
- * - External Google Form opens in a new tab with safe attributes.
- * - Previous / Next Event navigation appears automatically when multiple events exist.
+ * Clean Event Detail Page (/events/gramathon-27).
+ * Looks up event safely by slug (never assumes the catalog is non-empty or has only 1 entry).
+ * Uses external Google Form registration (`GRAMATHON_REGISTRATION_URL`) opened in a new tab.
  */
 export default function GramathonPage() {
   const prefersReducedMotion = useReducedMotion();
   const [notice, setNotice] = useState<string | null>(null);
 
-  const currentIdx = 0;
-  const event = UBA_EVENTS_CATALOG[currentIdx];
+  const currentIdx = UBA_EVENTS_CATALOG.findIndex((item) => item.slug === 'gramathon-27');
+  const event = currentIdx >= 0 ? UBA_EVENTS_CATALOG[currentIdx] : null;
+
+  if (!event) {
+    return (
+      <div className="min-h-screen bg-cream text-charcoal flex flex-col overflow-x-clip">
+        <Navbar />
+        <main className="flex-1 flex flex-col items-center justify-center px-6 py-32 text-center space-y-4">
+          <h1 className="font-display text-3xl sm:text-4xl font-bold uppercase text-forest">
+            Event Unavailable
+          </h1>
+          <p className="text-sm text-charcoal-muted max-w-md">
+            This event record is currently unavailable. Browse the events directory to see active listings.
+          </p>
+          <Link
+            to="/events"
+            className="inline-flex items-center gap-2 rounded-full bg-[#0F3528] text-[#F5EBD5] font-bold text-xs uppercase tracking-wider px-6 py-3"
+          >
+            View Events
+          </Link>
+        </main>
+        <SiteFooter />
+      </div>
+    );
+  }
+
   const prevEvent = currentIdx > 0 ? UBA_EVENTS_CATALOG[currentIdx - 1] : null;
   const nextEvent =
     currentIdx < UBA_EVENTS_CATALOG.length - 1 ? UBA_EVENTS_CATALOG[currentIdx + 1] : null;
@@ -44,11 +66,11 @@ export default function GramathonPage() {
 
   const handleAddToCalendar = () => {
     const ok = downloadEventIcs(event);
-    if (!ok) {
-      setNotice('Calendar download (.ics) will be enabled once official event dates are confirmed.');
-    } else {
-      setNotice(null);
-    }
+    setNotice(
+      ok
+        ? null
+        : 'Calendar download (.ics) will be enabled once official event dates are confirmed.'
+    );
   };
 
   return (
@@ -73,7 +95,7 @@ export default function GramathonPage() {
             </div>
           </div>
 
-          {/* Right: Focused Event Detail & External Registration / Completed State */}
+          {/* Right: Focused Event Detail & External Registration CTA */}
           <div className="lg:col-span-6 space-y-6">
             <div className="flex flex-wrap items-center gap-2">
               {event.isCompleted ? (
@@ -117,14 +139,14 @@ export default function GramathonPage() {
               </div>
             </dl>
 
-            {/* Overall Event Description — refined editorial typography & spacing */}
+            {/* Overall Event Description */}
             <div className="space-y-5 text-[15.5px] sm:text-[1.0625rem] text-charcoal-muted leading-[1.78] max-w-prose">
               {event.fullDescription.map((paragraph, idx) => (
                 <p key={idx}>{paragraph}</p>
               ))}
             </div>
 
-            {/* Compact Highlight Tag Chips */}
+            {/* Highlight Tag Chips */}
             <div className="flex flex-wrap gap-2">
               {event.highlightTags.map((tag) => (
                 <span
@@ -199,7 +221,7 @@ export default function GramathonPage() {
           </div>
         </motion.article>
 
-        {/* Previous / Next Event Navigation (automatically activates when multiple events exist) */}
+        {/* Previous / Next Event Navigation (activates automatically when multiple events exist) */}
         {(prevEvent || nextEvent) && (
           <nav
             aria-label="Event navigation"

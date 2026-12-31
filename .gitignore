@@ -35,3 +35,5 @@ data-sources/*.tsv
 data-sources/*.xlsx
 data-sources/*.xls
 scripts/bulk-import-participants/output/
+
+.ua/

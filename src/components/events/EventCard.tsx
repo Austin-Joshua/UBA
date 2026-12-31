@@ -31,7 +31,7 @@ export default function EventCard({ event, index, featured = false }: EventCardP
           <Link
             to={event.route}
             aria-label={`View details for ${event.title}`}
-            className="group grid grid-cols-1 lg:grid-cols-12 rounded-3xl bg-cream-elevated border border-stone hover:border-[#C84B31]/65 dark:hover:border-[#D4A847]/70 shadow-lg hover:shadow-2xl transition-all duration-300 overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4A847]"
+            className="group grid grid-cols-1 lg:grid-cols-12 rounded-3xl bg-cream-elevated border border-stone hover:border-[#C84B31]/65 dark:hover:border-[#D4A847]/70 shadow-lg hover:shadow-2xl transition-[border-color,box-shadow] duration-300 overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4A847]"
           >
             {/* Large Prominent Event Artwork */}
             <div className="lg:col-span-7 relative aspect-[16/10] lg:aspect-auto lg:min-h-[380px] overflow-hidden bg-[#092118]">
@@ -113,7 +113,7 @@ export default function EventCard({ event, index, featured = false }: EventCardP
         <Link
           to={event.route}
           aria-label={`View details for ${event.title}`}
-          className="group flex flex-col h-full rounded-3xl bg-cream-elevated border border-stone hover:border-[#C84B31]/65 dark:hover:border-[#D4A847]/70 shadow-md hover:shadow-2xl transition-all duration-300 overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4A847]"
+          className="group flex flex-col h-full rounded-3xl bg-cream-elevated border border-stone hover:border-[#C84B31]/65 dark:hover:border-[#D4A847]/70 shadow-md hover:shadow-2xl transition-[border-color,box-shadow] duration-300 overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4A847]"
         >
           <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#092118]">
             <img
