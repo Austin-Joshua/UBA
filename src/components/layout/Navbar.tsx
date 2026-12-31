@@ -9,9 +9,11 @@ import {
   Images,
   EnvelopeSimple,
   ArrowUpRight,
+  MagnifyingGlass,
 } from '@phosphor-icons/react';
 import BrandLogos from '../ui/BrandLogos';
 import ThemeToggle from '../ui/ThemeToggle';
+import CommandPalette from './CommandPalette';
 import { MagneticWrap } from '../ui/MotionPrimitives';
 
 const DESKTOP_LINKS = [
@@ -35,15 +37,12 @@ function isRouteActive(pathname: string, to: string): boolean {
 }
 
 /**
- * Persistent Deep Forest Green Navbar (in BOTH Light & Dark modes).
- * Uses:
- *   - Deep Forest Green (#0F3528) background
- *   - Gold (#D4A847 / #E3BC61) wordmark & active capsule
- *   - Restrained Vibrant Red (#C84B31) bottom outline accent
- * Zero misleading LIVE badges. Zero logo hover rotation.
+ * Persistent Deep Forest Green Navbar (in BOTH Light & Dark modes)
+ * with Cmd+K / Ctrl+K Quick Search command palette trigger.
  */
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
+  const [searchOpen, setSearchOpen] = useState(false);
   const { pathname } = useLocation();
 
   const { scrollYProgress } = useScroll();
@@ -60,9 +59,22 @@ export default function Navbar() {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        setSearchOpen((prev) => !prev);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, []);
+
   return (
     <>
-      {/* Single unified Top Scroll Progress Bar */}
+      <CommandPalette open={searchOpen} onClose={() => setSearchOpen(false)} />
+
+      {/* Top Scroll Progress Bar */}
       <motion.div
         aria-hidden="true"
         className="fixed inset-x-0 top-0 z-[60] h-[2.5px] origin-left bg-gradient-to-r from-[#C84B31] via-[#D4A847] to-[#E3BC61]"
@@ -81,7 +93,7 @@ export default function Navbar() {
         }`}
       >
         <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
-          <div className="flex lg:grid lg:grid-cols-[1fr_auto_1fr] items-center justify-between h-16 lg:h-[72px] gap-3">
+          <div className="flex lg:grid lg:grid-cols-[1fr_auto_1fr] items-center justify-between h-16 lg:h-[72px] gap-2 sm:gap-3">
             {/* Left: Stable UBA Emblem + Gold Unnat Bharat Abhiyan + White-text RIT Logo */}
             <div className="flex items-center min-w-0 lg:justify-self-start">
               <Link
@@ -128,25 +140,37 @@ export default function Navbar() {
               })}
             </nav>
 
-            {/* Right: Theme Toggle + Contact + Events CTA */}
-            <div className="flex items-center justify-end gap-2 lg:justify-self-end flex-shrink-0">
+            {/* Right: Search (⌘K) + Theme Toggle + Contact + Events CTA */}
+            <div className="flex items-center justify-end gap-1.5 sm:gap-2 lg:justify-self-end flex-shrink-0">
+              <button
+                type="button"
+                onClick={() => setSearchOpen(true)}
+                aria-label="Quick search"
+                title="Quick search (⌘K)"
+                data-testid="quick-search-trigger"
+                className="h-9 sm:h-10 rounded-full border border-[#D4A847]/45 bg-[#092118]/80 hover:bg-[#164233] hover:border-[#C84B31] text-[#E3BC61] px-2.5 xl:px-3 inline-flex items-center gap-1.5 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4A847]"
+              >
+                <MagnifyingGlass className="w-4 h-4" weight="bold" />
+                <span className="hidden xl:inline font-mono text-[10px] text-[#F5EBD5]/80">⌘K</span>
+              </button>
               <ThemeToggle />
               <MagneticWrap strength={3}>
                 <Link
                   to="/contact"
-                  className={`hidden sm:inline-flex items-center rounded-full border px-4 py-2 text-xs lg:text-sm font-semibold transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4A847] ${
+                  className={`hidden sm:inline-flex items-center rounded-full border px-4 xl:px-5 py-2 text-xs lg:text-sm font-bold transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4A847] ${
                     isRouteActive(pathname, '/contact')
                       ? 'border-[#D4A847] bg-[#D4A847] text-[#092118]'
-                      : 'border-[#F5EBD5]/30 bg-white/5 hover:bg-white/15 hover:border-[#C84B31] text-[#F5EBD5]'
+                      : 'border-[#C84B31]/40 bg-[#D4A847] hover:bg-[#e4bc61] text-[#092118] shadow-md'
                   }`}
                 >
                   Contact
                 </Link>
               </MagneticWrap>
+              {/* Compact Events shortcut only on < lg where center capsule nav is hidden (no desktop duplicate) */}
               <MagneticWrap strength={3}>
                 <Link
                   to="/events"
-                  className="bg-[#D4A847] hover:bg-[#e4bc61] active:scale-[0.98] text-[#092118] font-bold text-xs lg:text-sm py-2 px-3.5 sm:px-5 rounded-full inline-flex items-center gap-1.5 border border-[#C84B31]/40 shadow-md transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F5EBD5]"
+                  className="lg:hidden bg-[#D4A847] hover:bg-[#e4bc61] active:scale-[0.98] text-[#092118] font-bold text-xs py-2 px-3 sm:px-4 rounded-full inline-flex items-center gap-1 border border-[#C84B31]/40 shadow-md transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F5EBD5]"
                 >
                   <span>Events</span>
                   <ArrowUpRight className="w-4 h-4" weight="bold" />

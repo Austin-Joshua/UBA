@@ -4,6 +4,7 @@ import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion
 import { ArrowRight } from '@phosphor-icons/react';
 import { StaggerRevealHeading } from '../ui/EditorialMotion';
 import { MagneticWrap } from '../ui/MotionPrimitives';
+import ParticleDisintegrateImage from '../ui/ParticleDisintegrateImage';
 import { UBA_IDENTITY } from '../../data/ubaConfig';
 import { LIVING_ROOTS_MOTION } from '../../design/tokens';
 
@@ -79,11 +80,11 @@ export default function HomeHero() {
             className="lg:col-span-6 w-full"
           >
             <div className="relative rounded-[1.75rem] sm:rounded-[2rem] overflow-hidden border border-stone shadow-2xl aspect-[16/9] w-full bg-[#0F3528]">
-              <motion.img
+              <ParticleDisintegrateImage
                 src="/images/uba-hero-art.jpg"
                 alt="Illustrative South Indian rural landscape at sunrise representing Unnat Bharat Abhiyan"
                 style={prefersReducedMotion ? undefined : { scale: bgScale }}
-                className="w-full h-full object-cover object-center"
+                className="w-full h-full"
               />
               <div
                 aria-hidden="true"

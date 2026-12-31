@@ -3,11 +3,13 @@ import { motion, useReducedMotion } from 'framer-motion';
 import {
   ArrowRight,
   BookOpen,
+  CalendarBlank,
   Drop,
   Handshake,
   Heartbeat,
+  Images,
+  Info,
   Leaf,
-  Plant,
   Sun,
   UsersThree,
 } from '@phosphor-icons/react';
@@ -15,11 +17,11 @@ import Navbar from '../components/layout/Navbar';
 import SiteFooter from '../components/layout/SiteFooter';
 import BackToTop from '../components/ui/BackToTop';
 import HomeHero from '../components/home/HomeHero';
-import { SectionReveal } from '../components/ui/EditorialMotion';
-import { LIVING_ROOTS_MOTION } from '../design/tokens';
+import { SectionReveal, TiltCard } from '../components/ui/EditorialMotion';
+import { UBA_EVENTS_CATALOG } from '../data/eventsCatalog';
 import { UBA_IDENTITY, UBA_INITIATIVES, type UbaInitiative } from '../data/ubaConfig';
+import { LIVING_ROOTS_MOTION } from '../design/tokens';
 
-// Strictly UBA organisational principles/focus areas — ZERO GRAMATHON references
 const UBA_TICKER_ITEMS = UBA_INITIATIVES.map((item) => item.tag);
 
 function FocusIcon({ name }: { name: UbaInitiative['iconName'] }) {
@@ -41,18 +43,26 @@ function FocusIcon({ name }: { name: UbaInitiative['iconName'] }) {
   }
 }
 
+const EXPLORE_LINKS = [
+  { to: '/about', label: 'About', summary: 'Vision, mission & institutional focus.', icon: Info },
+  { to: '/events', label: 'Events', summary: 'Official chapter events & discovery.', icon: CalendarBlank },
+  { to: '/team', label: 'Team', summary: 'Faculty & student leadership directory.', icon: UsersThree },
+  { to: '/gallery', label: 'Gallery', summary: 'Verified documentation archive.', icon: Images },
+] as const;
+
 export default function LandingPage() {
   const prefersReducedMotion = useReducedMotion();
+  const featuredEvent = UBA_EVENTS_CATALOG[0];
 
   return (
     <div className="min-h-screen bg-cream text-charcoal flex flex-col overflow-x-clip">
       <Navbar />
 
       <main className="flex-1">
-        {/* 1. Substantial Editorial UBA Hero (no eyebrow pill, no GRAMATHON) */}
+        {/* 1. Hero */}
         <HomeHero />
 
-        {/* 2. Continuous UBA-only Principles Ticker */}
+        {/* Continuous UBA-only Principles Ticker */}
         <div
           aria-hidden="true"
           className="bg-[#092118] border-b border-[#C84B31]/45 py-3.5 overflow-hidden select-none"
@@ -76,95 +86,48 @@ export default function LandingPage() {
           </motion.div>
         </div>
 
-        {/* 3. Institutional Overview — Asymmetric Editorial Spread */}
-        <section className="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-28">
-          <SectionReveal className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
-            <div className="lg:col-span-5 space-y-4">
+        {/* 2. About UBA */}
+        <section className="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
+          <SectionReveal className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-start">
+            <div className="lg:col-span-5 space-y-3">
               <h2 className="font-display text-3xl sm:text-5xl font-bold uppercase tracking-tight leading-[1.04] text-forest">
-                {UBA_IDENTITY.fullName}
+                About {UBA_IDENTITY.shortName}
               </h2>
               <div className="h-1 w-16 bg-[#C84B31] dark:bg-[#D4A847] rounded-full" aria-hidden="true" />
-              <p className="text-sm font-semibold text-charcoal-muted">
-                {UBA_IDENTITY.collegeName}
-              </p>
             </div>
-
-            <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <div className="lg:col-span-7 space-y-4 text-sm sm:text-base text-charcoal-muted leading-relaxed">
+              <p>
+                {UBA_IDENTITY.fullName} is a national initiative of the Ministry of Education connecting higher education institutions with rural communities for inclusive, sustainable development.
+              </p>
               <Link
                 to="/about"
-                className="group rounded-3xl bg-cream-surface border border-stone hover:border-terracotta/60 dark:hover:border-gold/65 p-6 sm:p-7 flex flex-col justify-between gap-5 shadow-sm hover:shadow-lg transition-all"
+                className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.14em] text-terracotta dark:text-gold hover:underline"
               >
-                <div className="space-y-3">
-                  <div className="w-11 h-11 rounded-2xl bg-[#0F3528] text-[#E3BC61] flex items-center justify-center">
-                    <Plant className="w-5 h-5" weight="duotone" />
-                  </div>
-                  <h3 className="font-display text-2xl font-bold uppercase text-forest">
-                    Rural Development
-                  </h3>
-                  <p className="text-sm text-charcoal-muted leading-relaxed">
-                    Connecting academic engineering knowledge with practical, sustainable priorities in rural communities.
-                  </p>
-                </div>
-                <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-terracotta dark:text-gold">
-                  About UBA
-                  <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" weight="bold" />
-                </span>
-              </Link>
-
-              <Link
-                to="/contact"
-                className="group rounded-3xl bg-cream-surface border border-stone hover:border-terracotta/60 dark:hover:border-gold/65 p-6 sm:p-7 flex flex-col justify-between gap-5 shadow-sm hover:shadow-lg transition-all"
-              >
-                <div className="space-y-3">
-                  <div className="w-11 h-11 rounded-2xl bg-[#0F3528] text-[#E3BC61] flex items-center justify-center">
-                    <Handshake className="w-5 h-5" weight="duotone" />
-                  </div>
-                  <h3 className="font-display text-2xl font-bold uppercase text-forest">
-                    Community Participation
-                  </h3>
-                  <p className="text-sm text-charcoal-muted leading-relaxed">
-                    Collaborating across faculty mentors, student volunteers, and local stakeholders for lasting outreach.
-                  </p>
-                </div>
-                <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-terracotta dark:text-gold">
-                  Contact
-                  <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" weight="bold" />
-                </span>
+                Read More
+                <ArrowRight className="w-4 h-4" weight="bold" />
               </Link>
             </div>
           </SectionReveal>
         </section>
 
-        {/* 4. UBA Institutional Focus Areas (2-col mobile, 3-col desktop — NO GRAMATHON) */}
-        <section className="bg-cream-surface border-y border-stone py-20 sm:py-28">
-          <div className="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
-            <SectionReveal className="flex flex-col md:flex-row md:items-end justify-between gap-4">
-              <div>
-                <h2 className="font-display text-3xl sm:text-5xl font-bold uppercase tracking-tight text-forest">
-                  Focus Areas
-                </h2>
-                <p className="mt-2 text-sm sm:text-base text-charcoal-muted max-w-2xl leading-relaxed">
-                  Core areas guiding Unnat Bharat Abhiyan outreach, awareness drives, and student engagement.
-                </p>
-              </div>
-              <Link
-                to="/about"
-                className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.14em] text-terracotta dark:text-gold hover:underline whitespace-nowrap"
-              >
-                Learn More
-                <ArrowRight className="w-4 h-4" weight="bold" />
-              </Link>
+        {/* 3. Six UBA Focus Areas */}
+        <section className="bg-cream-surface border-y border-stone py-16 sm:py-24">
+          <div className="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+            <SectionReveal>
+              <h2 className="font-display text-3xl sm:text-5xl font-bold uppercase tracking-tight text-forest">
+                Focus Areas
+              </h2>
             </SectionReveal>
 
             <div className="grid grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-5">
               {UBA_INITIATIVES.map((area, idx) => (
                 <motion.article
                   key={area.id}
-                  initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
+                  initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, amount: 0.12 }}
-                  transition={{ duration: 0.45, delay: idx * 0.05, ease: LIVING_ROOTS_MOTION.easeOut }}
-                  className="rounded-3xl bg-cream-elevated border border-stone p-4 sm:p-6 flex flex-col gap-3 shadow-sm"
+                  transition={{ duration: 0.42, delay: idx * 0.04, ease: LIVING_ROOTS_MOTION.easeOut }}
+                  className="rounded-3xl bg-cream-elevated border border-stone hover:border-[#D4A847]/65 p-4 sm:p-6 flex flex-col gap-3 shadow-sm hover:shadow-md transition-all"
                 >
                   <div className="flex items-center justify-between gap-2">
                     <div className="w-10 h-10 rounded-xl bg-[#0F3528] text-[#E3BC61] flex items-center justify-center flex-shrink-0">
@@ -186,28 +149,111 @@ export default function LandingPage() {
           </div>
         </section>
 
-        {/* 5. Clean Institutional Closing Band */}
-        <section className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-24 text-center">
+        {/* 4. Institutional Engagement & 5. Balanced Featured Event Preview */}
+        <section className="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 space-y-16">
+          <SectionReveal className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <div className="lg:col-span-5 flex items-center gap-3">
+              <div className="w-11 h-11 rounded-2xl bg-[#0F3528] text-[#E3BC61] flex items-center justify-center flex-shrink-0">
+                <Handshake className="w-6 h-6" weight="duotone" />
+              </div>
+              <h2 className="font-display text-2xl sm:text-4xl font-bold uppercase tracking-tight text-forest leading-tight">
+                Institutional Engagement
+              </h2>
+            </div>
+            <p className="lg:col-span-7 text-sm sm:text-base text-charcoal-muted leading-relaxed">
+              At {UBA_IDENTITY.collegeName}, faculty mentors and students collaborate with rural stakeholders to understand local realities, share knowledge respectfully, and explore practical, sustainable solutions.
+            </p>
+          </SectionReveal>
+
+          {featuredEvent && (
+            <SectionReveal>
+              <TiltCard maxTilt={1.5}>
+                <Link
+                  to={featuredEvent.route}
+                  className="group grid grid-cols-1 md:grid-cols-12 rounded-3xl overflow-hidden bg-cream-surface border border-stone hover:border-[#C84B31]/60 dark:hover:border-[#D4A847]/65 shadow-sm hover:shadow-xl transition-all"
+                >
+                  <div className="md:col-span-5 aspect-[16/10] md:aspect-auto bg-[#092118] overflow-hidden">
+                    <img
+                      src={featuredEvent.cardImage}
+                      alt={`${featuredEvent.title} illustrative artwork`}
+                      loading="lazy"
+                      className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                    />
+                  </div>
+                  <div className="md:col-span-7 p-6 sm:p-8 flex flex-col justify-center gap-3">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="rounded-full bg-[#C84B31] text-white text-[10px] font-bold uppercase tracking-[0.14em] px-2.5 py-0.5">
+                        {featuredEvent.statusLabel}
+                      </span>
+                      <span className="text-[10px] font-bold uppercase tracking-wider text-charcoal-muted">
+                        {featuredEvent.category}
+                      </span>
+                    </div>
+                    <h3 className="font-display text-2xl sm:text-3xl font-bold uppercase text-forest">
+                      {featuredEvent.title}
+                    </h3>
+                    <p className="text-xs sm:text-sm text-charcoal-muted leading-relaxed max-w-xl">
+                      {featuredEvent.shortDescription}
+                    </p>
+                    <span className="pt-1 inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.14em] text-forest group-hover:text-terracotta dark:text-gold dark:group-hover:text-cream transition-colors">
+                      View Details
+                      <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" weight="bold" />
+                    </span>
+                  </div>
+                </Link>
+              </TiltCard>
+            </SectionReveal>
+          )}
+        </section>
+
+        {/* 6. Explore UBA */}
+        <section className="bg-cream-surface border-y border-stone py-16 sm:py-20">
+          <div className="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+            <h2 className="font-display text-3xl sm:text-4xl font-bold uppercase tracking-tight text-forest">
+              Explore {UBA_IDENTITY.shortName}
+            </h2>
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-5">
+              {EXPLORE_LINKS.map((item) => {
+                const Icon = item.icon;
+                return (
+                  <Link
+                    key={item.to}
+                    to={item.to}
+                    className="group rounded-2xl bg-cream-elevated border border-stone hover:border-[#D4A847]/65 p-5 flex flex-col justify-between gap-4 shadow-sm hover:shadow-md transition-all"
+                  >
+                    <div className="space-y-2">
+                      <Icon className="w-5 h-5 text-terracotta dark:text-gold" weight="duotone" />
+                      <h3 className="font-display text-xl font-bold uppercase text-forest">
+                        {item.label}
+                      </h3>
+                      <p className="text-xs text-charcoal-muted leading-relaxed">
+                        {item.summary}
+                      </p>
+                    </div>
+                    <ArrowRight className="w-4 h-4 text-forest dark:text-gold group-hover:translate-x-1 transition-transform" weight="bold" />
+                  </Link>
+                );
+              })}
+            </div>
+          </div>
+        </section>
+
+        {/* 7 & 8. Community & Closing CTA */}
+        <section className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-24 text-center">
           <SectionReveal className="space-y-5">
             <h2 className="font-display text-3xl sm:text-5xl font-bold uppercase tracking-tight text-forest">
-              Connect With {UBA_IDENTITY.shortName}
+              Participate With {UBA_IDENTITY.shortName}
             </h2>
             <p className="text-sm sm:text-base text-charcoal-muted max-w-xl mx-auto leading-relaxed">
-              Reach out to learn more about volunteering, community partnerships, or academic collaboration at {UBA_IDENTITY.collegeName}.
+              Connect with chapter coordinators at {UBA_IDENTITY.collegeName} for volunteering, collaboration, or institutional inquiries.
             </p>
-            <div className="pt-2 flex flex-wrap items-center justify-center gap-3">
+            <div className="pt-2">
               <Link
                 to="/contact"
-                className="inline-flex items-center gap-2 rounded-full bg-[#0F3528] hover:bg-[#092118] dark:bg-[#D4A847] dark:hover:bg-[#e5c16a] text-[#F5EBD5] dark:text-[#092118] font-bold text-sm px-7 py-3.5 shadow-md transition-colors"
+                className="inline-flex items-center gap-2 rounded-full bg-[#0F3528] hover:bg-[#092118] dark:bg-[#D4A847] dark:hover:bg-[#e5c16a] text-[#F5EBD5] dark:text-[#092118] font-bold text-sm px-8 py-3.5 shadow-md transition-colors"
               >
-                Contact Us
+                Contact
                 <ArrowRight className="w-4 h-4" weight="bold" />
-              </Link>
-              <Link
-                to="/team"
-                className="inline-flex items-center gap-2 rounded-full border border-forest/35 dark:border-gold/45 hover:bg-cream-surface text-forest font-semibold text-sm px-6 py-3.5 transition-colors"
-              >
-                Team
               </Link>
             </div>
           </SectionReveal>
