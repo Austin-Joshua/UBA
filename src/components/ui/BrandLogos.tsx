@@ -21,12 +21,13 @@ export default function BrandLogos({
 }: BrandLogosProps) {
   const { isDark } = useTheme();
   const isLightSurface = textTone === 'auto' && !isDark;
-  const ritLogoSrc = getRitLogoForSurface(
-    textTone === 'light' ? 'dark' : 'auto',
-    isDark
-  );
+  // Always pick RIT logo strictly by active theme:
+  // Light Mode -> Image 1 (black text on crisp warm-ivory badge when sitting on deep green header/footer)
+  // Dark Mode  -> Image 2 (white text directly on deep green surface)
+  const themeRitLogoSrc = getRitLogoForSurface('auto', isDark);
+  const needsLightBadge = !isDark && textTone === 'light';
 
-  // Gold brand wordmark in both themes (high-contrast gold-ink on light footer surface, luminous gold on dark green)
+  // Gold brand wordmark in both themes (high-contrast gold-ink on light surface, luminous gold on dark green)
   const ubaWordmarkClass = isLightSurface ? 'text-[#9A6E14]' : 'text-[#E3BC61]';
   const dividerClass = isLightSurface ? 'bg-[#1E2D25]/25' : 'bg-[#F5EBD5]/30';
 
@@ -64,11 +65,19 @@ export default function BrandLogos({
           Unnat Bharat Abhiyan
         </span>
         <span className={`h-5 w-px flex-shrink-0 ${dividerClass}`} aria-hidden="true" />
-        <img
-          src={ritLogoSrc}
-          alt="Rajalakshmi Institute of Technology"
-          className="h-6 sm:h-7 w-auto object-contain flex-shrink-0 max-w-[116px]"
-        />
+        <span
+          className={
+            needsLightBadge
+              ? 'inline-flex items-center rounded-lg bg-[#F7F5EC] px-2 py-1 flex-shrink-0'
+              : 'inline-flex items-center flex-shrink-0'
+          }
+        >
+          <img
+            src={themeRitLogoSrc}
+            alt="Rajalakshmi Institute of Technology"
+            className="h-5 sm:h-6 w-auto object-contain flex-shrink-0 max-w-[116px]"
+          />
+        </span>
       </div>
     );
   }
@@ -128,11 +137,19 @@ export default function BrandLogos({
         <span className="hidden sm:inline">Unnat Bharat Abhiyan</span>
       </span>
       <span className={`h-4 sm:h-5 w-px flex-shrink-0 ${dividerClass}`} aria-hidden="true" />
-      <img
-        src={ritLogoSrc}
-        alt="Rajalakshmi Institute of Technology"
-        className="h-[18px] sm:h-[22px] lg:h-6 w-auto object-contain flex-shrink-0 max-w-[78px] sm:max-w-[100px] xl:max-w-[126px]"
-      />
+      <span
+        className={
+          needsLightBadge
+            ? 'inline-flex items-center rounded-md sm:rounded-lg bg-[#F7F5EC] px-1.5 py-0.5 sm:px-2 sm:py-1 flex-shrink-0'
+            : 'inline-flex items-center flex-shrink-0'
+        }
+      >
+        <img
+          src={themeRitLogoSrc}
+          alt="Rajalakshmi Institute of Technology"
+          className="h-[16px] sm:h-[20px] lg:h-[22px] w-auto object-contain flex-shrink-0 max-w-[74px] sm:max-w-[96px] xl:max-w-[120px]"
+        />
+      </span>
     </div>
   );
 }
