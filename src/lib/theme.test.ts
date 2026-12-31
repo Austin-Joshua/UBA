@@ -66,7 +66,7 @@ describe('UBA Forest & Cream Heritage Theme Persistence', () => {
     applyThemeToDocument('light', false);
     expect(attrs.get('data-theme')).toBe('light');
     expect(classes.has('dark')).toBe(false);
-    expect(metaThemeColor).toBe('#173F32');
+    expect(metaThemeColor).toBe('#F7F5EC');
   });
 
   it('persists and toggles between light and dark themes cleanly', () => {
@@ -74,12 +74,12 @@ describe('UBA Forest & Cream Heritage Theme Persistence', () => {
     expect(useThemeStore.getState().theme).toBe('dark');
     expect(store.get(THEME_STORAGE_KEY)).toBe('dark');
     expect(classes.has('dark')).toBe(true);
-    expect(metaThemeColor).toBe('#0B1913');
+    expect(metaThemeColor).toBe('#101D18');
 
     useThemeStore.getState().toggleTheme();
     expect(useThemeStore.getState().theme).toBe('light');
     expect(store.get(THEME_STORAGE_KEY)).toBe('light');
     expect(classes.has('dark')).toBe(false);
-    expect(metaThemeColor).toBe('#173F32');
+    expect(metaThemeColor).toBe('#F7F5EC');
   });
 });

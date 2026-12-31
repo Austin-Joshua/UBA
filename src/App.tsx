@@ -13,6 +13,8 @@ import AdminGateModal from './components/admin/AdminGateModal';
 import LandingPage from './pages/LandingPage';
 import AboutPage from './pages/AboutPage';
 import EventsPage from './pages/EventsPage';
+import GramathonPage from './pages/GramathonPage';
+import GramathonRegistrationPage from './pages/GramathonRegistrationPage';
 import TeamPage from './pages/TeamPage';
 import GalleryPage from './pages/GalleryPage';
 import ContactPage from './pages/ContactPage';
@@ -178,6 +180,8 @@ export default function App() {
           <Route path="/" element={<LandingPage />} />
           <Route path="/about" element={<AboutPage />} />
           <Route path="/events" element={<EventsPage />} />
+          <Route path="/events/gramathon-27" element={<GramathonPage />} />
+          <Route path="/events/gramathon-27/register" element={<GramathonRegistrationPage />} />
           <Route path="/team" element={<TeamPage />} />
           <Route path="/gallery" element={<GalleryPage />} />
           <Route path="/contact" element={<ContactPage />} />

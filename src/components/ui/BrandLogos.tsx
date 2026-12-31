@@ -1,4 +1,4 @@
-import { UBA_IDENTITY } from '../../data/ubaConfig';
+import { getRitLogoForSurface } from '../../data/brandAssets';
 import { useTheme } from '../../lib/theme';
 import UbaLogoEmblem from './UbaLogoEmblem';
 
@@ -10,57 +10,65 @@ interface BrandLogosProps {
 }
 
 /**
- * Official UBA -> RIT brand lockup.
- * Keeps the authentic Unnat Bharat Abhiyan emblem primary across every surface,
- * accompanied by crisp institutional attribution text ("Rajalakshmi Institute of Technology").
- *
- * Asset integration point for the dual official RIT logos lives in `src/data/brandAssets.ts`
- * (`getRitLogoForSurface`), ready to re-enable once final logo placement is confirmed.
+ * Authoritative UBA -> RIT brand lockup.
+ * - UBA emblem remains completely stable (zero hover/click/tap rotation).
+ * - "UNNAT BHARAT ABHIYAN" wordmark uses the gold brand colour in BOTH Light and Dark modes.
+ * - Dual-theme official RIT logo adapts automatically to surface tone.
  */
 export default function BrandLogos({
   variant = 'navbar',
-  textTone = 'light',
+  textTone = 'auto',
 }: BrandLogosProps) {
   const { isDark } = useTheme();
   const isLightSurface = textTone === 'auto' && !isDark;
+  const ritLogoSrc = getRitLogoForSurface(
+    textTone === 'light' ? 'dark' : 'auto',
+    isDark
+  );
 
-  const ubaTextClass = isLightSurface ? 'text-charcoal' : 'text-[#F5EBD5]';
-  const subTextClass = isLightSurface ? 'text-gold-ink' : 'text-[#E4BE6C]';
+  // Gold brand wordmark in both themes (high-contrast gold-ink on light footer surface, luminous gold on dark green)
+  const ubaWordmarkClass = isLightSurface ? 'text-[#9A6E14]' : 'text-[#E3BC61]';
+  const dividerClass = isLightSurface ? 'bg-[#1E2D25]/25' : 'bg-[#F5EBD5]/30';
 
   if (variant === 'sidebar') {
     return (
-      <div className="flex items-center gap-2.5 min-w-0">
+      <div className="flex items-center gap-2 min-w-0">
         <UbaLogoEmblem
-          size={36}
-          className="w-9 h-9 rounded-full flex-shrink-0 border border-gold/55"
+          size={34}
+          className="w-[34px] h-[34px] rounded-full flex-shrink-0 border border-[#D4A847]/65"
         />
-        <div className="leading-[1.08] min-w-0">
-          <span className={`font-display text-xs font-bold uppercase tracking-wider block ${ubaTextClass}`}>
-            Unnat Bharat Abhiyan
-          </span>
-          <span className={`text-[9px] font-semibold uppercase tracking-[0.14em] block ${subTextClass}`}>
-            RIT Chennai Chapter
-          </span>
-        </div>
+        <span className="font-display text-[11px] font-bold uppercase tracking-wider leading-[1.05] text-[#E3BC61] flex-shrink-0">
+          UNNAT BHARAT
+          <span className="block text-[9px] text-[#E3BC61] tracking-[0.14em]">ABHIYAN</span>
+        </span>
+        <span className="h-5 w-px bg-white/25 flex-shrink-0" aria-hidden="true" />
+        <img
+          src={getRitLogoForSurface('dark', isDark)}
+          alt="Rajalakshmi Institute of Technology"
+          className="h-6 w-auto object-contain flex-shrink-0 max-w-[76px]"
+        />
       </div>
     );
   }
 
   if (variant === 'footer') {
     return (
-      <div className="flex flex-nowrap items-center gap-3 min-w-0">
+      <div className="flex flex-nowrap items-center gap-2.5 sm:gap-3 min-w-0">
         <UbaLogoEmblem
-          size={42}
-          className="w-10 h-10 sm:w-11 sm:h-11 rounded-full border border-gold/50 flex-shrink-0"
+          size={36}
+          className="w-9 h-9 rounded-full border border-[#D4A847]/65 flex-shrink-0"
         />
-        <div className="leading-tight min-w-0 text-left">
-          <div className="font-display font-bold text-[#F5EBD5] text-xs sm:text-sm uppercase tracking-wider whitespace-nowrap">
-            {UBA_IDENTITY.fullName}
-          </div>
-          <div className="text-[10px] font-semibold uppercase tracking-[0.12em] text-[#E4BE6C] whitespace-nowrap">
-            {UBA_IDENTITY.collegeName}
-          </div>
-        </div>
+        <span
+          className={`font-display font-bold text-xs sm:text-sm uppercase tracking-[0.09em] whitespace-nowrap ${ubaWordmarkClass}`}
+        >
+          Unnat Bharat Abhiyan
+        </span>
+        <span className={`h-5 w-px flex-shrink-0 ${dividerClass}`} aria-hidden="true" />
+        <img
+          src={ritLogoSrc}
+          alt="Rajalakshmi Institute of Technology"
+          className="h-6 sm:h-7 w-auto object-contain flex-shrink-0 max-w-[116px]"
+        />
       </div>
     );
   }
@@ -70,54 +78,61 @@ export default function BrandLogos({
       <div className="inline-flex items-center gap-2 min-w-0">
         <UbaLogoEmblem
           size={30}
-          className="w-7 h-7 sm:w-8 sm:h-8 rounded-full border border-gold/55 flex-shrink-0"
+          className="w-7 h-7 sm:w-8 sm:h-8 rounded-full border border-[#D4A847]/65 flex-shrink-0"
         />
-        <div className="leading-tight min-w-0">
-          <span className="font-display text-xs font-bold uppercase tracking-wider text-[#F5EBD5] block">
-            Unnat Bharat Abhiyan
-          </span>
-          <span className="text-[9px] font-semibold uppercase tracking-[0.14em] text-[#E4BE6C] block">
-            RIT Chennai
-          </span>
-        </div>
+        <span className="font-display text-xs font-bold uppercase tracking-wider text-[#E3BC61] whitespace-nowrap">
+          Unnat Bharat Abhiyan
+        </span>
+        <span className="h-4 w-px bg-white/25 flex-shrink-0" aria-hidden="true" />
+        <img
+          src={getRitLogoForSurface('dark', isDark)}
+          alt="Rajalakshmi Institute of Technology"
+          className="h-5 w-auto object-contain flex-shrink-0 max-w-[88px]"
+        />
       </div>
     );
   }
 
   if (variant === 'compact') {
     return (
-      <div className="inline-flex items-center gap-2 px-2.5 py-1.5 rounded-xl bg-[#173F32] border border-gold/40 shadow-sm min-w-0">
+      <div className="inline-flex items-center gap-1.5 sm:gap-2 px-2.5 py-1.5 rounded-xl bg-[#0F3528] border border-[#D4A847]/50 shadow-sm min-w-0">
         <UbaLogoEmblem
           size={28}
-          className="w-7 h-7 rounded-full border border-gold/50 flex-shrink-0"
+          className="w-7 h-7 rounded-full border border-[#D4A847]/60 flex-shrink-0"
         />
-        <div className="leading-none min-w-0">
-          <span className="font-display text-[11px] font-bold uppercase tracking-wider text-[#F5EBD5] block">
-            UBA
-          </span>
-          <span className="text-[8px] font-semibold uppercase tracking-[0.14em] text-[#E4BE6C] block mt-0.5">
-            RIT Chennai
-          </span>
-        </div>
+        <span className="font-display text-[10px] font-bold uppercase tracking-wider text-[#E3BC61] leading-none flex-shrink-0">
+          UBA
+        </span>
+        <span className="h-4 w-px bg-white/25 flex-shrink-0" aria-hidden="true" />
+        <img
+          src={getRitLogoForSurface('dark', isDark)}
+          alt="Rajalakshmi Institute of Technology"
+          className="h-5 w-auto object-contain flex-shrink-0 max-w-[80px]"
+        />
       </div>
     );
   }
 
-  // Default: navbar (always sits on deep forest green translucent header)
+  // Default: navbar — always sits on deep forest green (#0F3528) in BOTH Light and Dark modes.
+  // Emblem stays completely stable (no rotation). Gold wordmark. Compact "UBA" on < 640px.
   return (
-    <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
+    <div className="flex items-center gap-1.5 sm:gap-2.5 min-w-0">
       <UbaLogoEmblem
         size={38}
-        className="w-8 h-8 sm:w-10 sm:h-10 rounded-full border border-gold/55 flex-shrink-0 transition-transform duration-700 ease-out group-hover:rotate-[360deg]"
+        className="w-8 h-8 sm:w-9 sm:h-9 rounded-full border border-[#D4A847]/70 flex-shrink-0"
       />
-      <div className={`min-w-0 leading-tight ${ubaTextClass}`}>
-        <span className="font-display font-bold text-xs sm:text-sm tracking-[0.1em] uppercase block whitespace-nowrap">
-          Unnat Bharat Abhiyan
-        </span>
-        <span className={`hidden sm:block text-[9px] font-semibold tracking-[0.16em] uppercase ${subTextClass}`}>
-          {UBA_IDENTITY.collegeName}
-        </span>
-      </div>
+      <span
+        className={`font-display font-bold text-xs sm:text-sm tracking-[0.1em] uppercase whitespace-nowrap ${ubaWordmarkClass}`}
+      >
+        <span className="sm:hidden">UBA</span>
+        <span className="hidden sm:inline">Unnat Bharat Abhiyan</span>
+      </span>
+      <span className={`h-4 sm:h-5 w-px flex-shrink-0 ${dividerClass}`} aria-hidden="true" />
+      <img
+        src={ritLogoSrc}
+        alt="Rajalakshmi Institute of Technology"
+        className="h-[18px] sm:h-[22px] lg:h-6 w-auto object-contain flex-shrink-0 max-w-[78px] sm:max-w-[100px] xl:max-w-[126px]"
+      />
     </div>
   );
 }

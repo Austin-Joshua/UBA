@@ -1,7 +1,6 @@
 /**
- * LIVING ROOTS — A Digital Village Canvas
- * Central design-token specification for Unnat Bharat Abhiyan (UBA),
- * Rajalakshmi Institute of Technology, Chennai.
+ * Unnat Bharat Abhiyan (UBA) — Rajalakshmi Institute of Technology
+ * Central design-token specification.
  *
  * Palette:
  *   Forest       #173F32
@@ -89,7 +88,7 @@ export const LIVING_ROOTS_MOTION = {
 } as const;
 
 export const LIVING_ROOTS_CONCEPT = {
-  name: 'LIVING ROOTS',
-  subtitle: 'A Digital Village Canvas',
+  name: 'Unnat Bharat Abhiyan',
+  subtitle: 'Rajalakshmi Institute of Technology',
   focusRing: 'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-cream',
 } as const;

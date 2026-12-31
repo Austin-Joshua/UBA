@@ -1,13 +1,16 @@
 # Roadmap — UBA RIT Website
 
-1. **Visual Browser Spot-Check & Push Approval**
-   - Visually inspect Desktop (1440×900), Tablet (768×1024), and Mobile (390×844) in both Light & Dark modes across all public routes and approve pushing `e04ef50`, `e256af9`, and Phase 3.2 commit to `origin/main`.
-2. **Run & Deploy Firestore Rules**
-   - Execute Firestore Emulator Suite tests against `firestore.rules` and deploy via `firebase deploy --only firestore:rules,firestore:indexes` after review.
-2. **Optional Spam / Signing Hardening**
-   - Enable Firebase App Check for public team-registration creates.
-   - Add a Cloud Function / trusted backend for asymmetric QR signing if cryptographic non-repudiation is required.
-3. **Publish Confirmed Official Content**
-   - Replace `Pending Confirmation` entries for adopted panchayats, leadership team, outreach photography, and GRAMATHON ’27 venue/dates/deadline/coordinator contact.
-4. **Live Production Smoke Test**
-   - Verify direct deep links, browser refresh, original intro animation, team registration, QR download, and Google admin sign-in on `https://uba-pi.vercel.app/`.
+1. **Review & Approve Phase 4 Changes**
+   - Review `functions/src/index.ts`, `firestore.rules`, `src/lib/registrationsService.ts`, and `tests/firestore.rules.test.ts`.
+2. **Run Cloud Functions Build & Firebase Emulator Tests**
+   - `npm --prefix functions install && npm --prefix functions run build`
+   - Install `@firebase/rules-unit-testing` and run `npx firebase emulators:exec --only firestore "npx vitest run tests/firestore.rules.test.ts"`.
+3. **Deploy to Firebase Production (When Approved)**
+   - Confirm Blaze plan (required for Cloud Functions v2 on Firebase).
+   - Deploy rules and functions: `firebase deploy --only firestore:rules,functions`.
+4. **Push & Verify Live on Vercel**
+   - Commit and push approved changes to `origin/main` and smoke-test registration, QR Team Pass download, and admin check-in on `https://uba-pi.vercel.app/`.
+5. **Phase 6 — Homepage Reconstruction (`LIVING ROOTS`) — Completed Locally**
+   - Modular homepage built and verified across Desktop, Tablet, and Mobile in Light & Dark modes.
+6. **Publish Official UBA Content**
+   - Replace `Pending Confirmation` placeholders and supply approved field photography for `/gallery` and Outreach Archive frames.

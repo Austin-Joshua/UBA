@@ -1,6 +1,7 @@
 import { initializeApp, getApps, type FirebaseApp } from 'firebase/app';
 import { getFirestore, type Firestore } from 'firebase/firestore';
 import { getAuth, GoogleAuthProvider, type Auth } from 'firebase/auth';
+import { getFunctions, type Functions } from 'firebase/functions';
 import { getAnalytics, isSupported as isAnalyticsSupported, type Analytics } from 'firebase/analytics';
 
 const firebaseConfig = {
@@ -21,6 +22,7 @@ export const isFirebaseConfigured = Boolean(
 let appInstance: FirebaseApp | null = null;
 let dbInstance: Firestore | null = null;
 let authInstance: Auth | null = null;
+let functionsInstance: Functions | null = null;
 let analyticsInstance: Analytics | null = null;
 
 export function getFirebaseApp(): FirebaseApp | null {
@@ -58,6 +60,15 @@ export function getFirebaseAuth(): Auth | null {
     authInstance = getAuth(app);
   }
   return authInstance;
+}
+
+export function getFirebaseFunctions(): Functions | null {
+  const app = getFirebaseApp();
+  if (!app) return null;
+  if (!functionsInstance) {
+    functionsInstance = getFunctions(app);
+  }
+  return functionsInstance;
 }
 
 export const googleProvider = new GoogleAuthProvider();

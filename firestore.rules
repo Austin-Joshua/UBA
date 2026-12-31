@@ -11,59 +11,32 @@ service cloud.firestore {
         ];
     }
 
-    function isValidRegistrationCreate(data) {
-      return data.keys().hasOnly([
-        'id',
-        'teamId',
-        'eventId',
-        'eventName',
-        'teamName',
-        'domainId',
-        'domainTitle',
-        'problemSummary',
-        'leader',
-        'members',
-        'teamSize',
-        'commitmentAccepted',
-        'qrCredentialId',
-        'qrHash',
-        'checkedIn',
-        'checkedInAt',
-        'checkedInBy',
-        'createdAt'
-      ])
-      && data.eventId == 'gramathon-27'
-      && data.teamName is string
-      && data.teamName.size() >= 3
-      && data.teamSize is int
-      && data.teamSize >= 2
-      && data.teamSize <= 4
-      && data.members is list
-      && data.members.size() == data.teamSize - 1
-      && data.leader is map
-      && data.leader.email is string
-      && data.leader.email.size() >= 5
-      && data.commitmentAccepted == true
-      && data.checkedIn == false
-      && data.checkedInAt == null
-      && data.checkedInBy == null;
-    }
-
+    // Registration records are created, updated (check-in), and deleted strictly
+    // by trusted Cloud Functions (Admin SDK) so document IDs, uniqueness locks,
+    // Team IDs, timestamps, and QR credential hashes stay atomic and consistent.
     match /gramathon_team_registrations/{docId} {
-      // Public create-only: prevent overwrites and validate schema strictly
-      allow create: if !exists(/databases/$(database)/documents/gramathon_team_registrations/$(docId))
-        && isValidRegistrationCreate(request.resource.data);
-
-      // Private participant records are strictly admin-only
-      allow read, update, delete: if isUbaAdmin();
+      allow read: if isUbaAdmin();
+      allow create: if false;
+      allow update: if false;
+      allow delete: if false;
     }
 
+    // Internal uniqueness reservation locks (Admin SDK only — never exposed to clients)
+    match /gramathon_email_locks/{docId} {
+      allow read, write: if false;
+    }
+
+    match /gramathon_team_name_locks/{docId} {
+      allow read, write: if false;
+    }
+
+    // Public read-only event configuration; only verified allowlisted admins may update
     match /uba_config/{docId} {
       allow read: if true;
       allow write: if isUbaAdmin();
     }
 
-    // Deny everything else by default
+    // Default deny everything else
     match /{document=**} {
       allow read, write: if false;
     }

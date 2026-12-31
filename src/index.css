@@ -7,42 +7,43 @@
   [data-theme='light'] {
     color-scheme: light;
 
-    /* ── Core Earth & UBA Forest Heritage Palette ─────────────────────────────── */
-    --color-forest: #173F32;
-    --rgb-forest: 23 63 50;
-    --color-forest-hover: #123328;
-    --rgb-forest-hover: 18 51 40;
-    --color-forest-pressed: #0E281F;
-    --rgb-forest-pressed: 14 40 31;
-    --color-forest-deep: #0F2B22;
-    --rgb-forest-deep: 15 43 34;
+    /* ── Core Earth & UBA 3-Colour Heritage Palette ─────────────────────────── */
+    --color-forest: #0F3528;
+    --rgb-forest: 15 53 40;
+    --color-forest-hover: #0C2B20;
+    --rgb-forest-hover: 12 43 32;
+    --color-forest-pressed: #092118;
+    --rgb-forest-pressed: 9 33 24;
+    --color-forest-deep: #092118;
+    --rgb-forest-deep: 9 33 24;
 
-    --color-cream: #F5EBD5;
-    --rgb-cream: 245 235 213;
-    --color-cream-surface: #FAF4E6;
-    --rgb-cream-surface: 250 244 230;
+    --color-cream: #F7F5EC;
+    --rgb-cream: 247 245 236;
+    --color-cream-surface: #E7EADA;
+    --rgb-cream-surface: 231 234 218;
     --color-cream-elevated: #FFFDF8;
     --rgb-cream-elevated: 255 253 248;
 
-    --color-gold: #C69A45;
-    --rgb-gold: 198 154 69;
-    --color-gold-ink: #85611B;
-    --rgb-gold-ink: 133 97 27;
+    --color-gold: #D4A847;
+    --rgb-gold: 212 168 71;
+    --color-gold-ink: #8C6413;
+    --rgb-gold-ink: 140 100 19;
 
-    --color-charcoal-green: #26352D;
-    --rgb-charcoal-green: 38 53 45;
-    --color-charcoal-muted: #4A5D52;
-    --rgb-charcoal-muted: 74 93 82;
+    --color-charcoal-green: #1E2D25;
+    --rgb-charcoal-green: 30 45 37;
+    --color-charcoal-muted: #42564B;
+    --rgb-charcoal-muted: 66 86 75;
 
-    --color-stone: #D8D0BC;
-    --rgb-stone: 216 208 188;
-    --color-stone-subtle: #C4B9A1;
-    --rgb-stone-subtle: 196 185 161;
+    --color-stone: #D3CAB2;
+    --rgb-stone: 211 202 178;
+    --color-stone-subtle: #BDB296;
+    --rgb-stone-subtle: 189 178 150;
 
-    --color-terracotta: #A64B35;
-    --rgb-terracotta: 166 75 53;
-    --color-terracotta-dark: #8E3B27;
-    --rgb-terracotta-dark: 142 59 39;
+    --color-terracotta: #C84B31;
+    --rgb-terracotta: 200 75 49;
+    --color-terracotta-dark: #A63A24;
+    --rgb-terracotta-dark: 166 58 36;
+    --color-accent-red: #C84B31;
 
     --color-success: #1F6B43;
     --rgb-success: 31 107 67;
@@ -110,20 +111,20 @@
     --color-forest-deep: #091812;
     --rgb-forest-deep: 9 24 18;
 
-    --color-cream: #0B1913;
-    --rgb-cream: 11 25 19;
-    --color-cream-surface: #11241C;
-    --rgb-cream-surface: 17 36 28;
-    --color-cream-elevated: #173026;
-    --rgb-cream-elevated: 23 48 38;
+    --color-cream: #101D18;
+    --rgb-cream: 16 29 24;
+    --color-cream-surface: #14251E;
+    --rgb-cream-surface: 20 37 30;
+    --color-cream-elevated: #1C3027;
+    --rgb-cream-elevated: 28 48 39;
 
-    --color-gold: #D5AA52;
-    --rgb-gold: 213 170 82;
-    --color-gold-ink: #E6C16E;
-    --rgb-gold-ink: 230 193 110;
+    --color-gold: #D8B86C;
+    --rgb-gold: 216 184 108;
+    --color-gold-ink: #E6C87E;
+    --rgb-gold-ink: 230 200 126;
 
-    --color-charcoal-green: #F2EAD7;
-    --rgb-charcoal-green: 242 234 215;
+    --color-charcoal-green: #F2EBDD;
+    --rgb-charcoal-green: 242 235 221;
     --color-charcoal-muted: #B6C6BC;
     --rgb-charcoal-muted: 182 198 188;
 
@@ -132,10 +133,11 @@
     --color-stone-subtle: #315143;
     --rgb-stone-subtle: 49 81 67;
 
-    --color-terracotta: #D8755B;
-    --rgb-terracotta: 216 117 91;
-    --color-terracotta-dark: #F09C85;
-    --rgb-terracotta-dark: 240 156 133;
+    --color-terracotta: #E86A50;
+    --rgb-terracotta: 232 106 80;
+    --color-terracotta-dark: #F28B74;
+    --rgb-terracotta-dark: 242 139 116;
+    --color-accent-red: #E86A50;
 
     --color-success: #52C489;
     --rgb-success: 82 196 137;

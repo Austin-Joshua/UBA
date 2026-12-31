@@ -61,7 +61,7 @@ export default function FooterBrandTrigger() {
       onClick={handleClick}
       className="inline-flex items-center select-none cursor-default"
     >
-      <BrandLogos variant="footer" />
+      <BrandLogos variant="footer" textTone="light" />
     </div>
   );
 }

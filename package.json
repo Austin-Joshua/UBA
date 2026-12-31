@@ -8,7 +8,9 @@
     "build": "tsc -b && vite build",
     "lint": "oxlint",
     "preview": "vite preview",
-    "test": "vitest run",
+    "test": "vitest run src",
+    "test:rules": "firebase emulators:exec --project uba-event-rules-test --only firestore \"vitest run tests/firestore.rules.test.ts\"",
+    "test:integration": "firebase emulators:exec --project uba-event-rules-test --only auth,firestore,functions \"vitest run tests/functions.integration.test.ts\"",
     "verify": "npm run lint && npm run build"
   },
   "dependencies": {
@@ -31,11 +33,13 @@
     "zustand": "^5.1.0"
   },
   "devDependencies": {
+    "@firebase/rules-unit-testing": "^6.0.0",
     "@types/node": "^26.6.6",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.0",
     "autoprefixer": "^10.7.1",
+    "firebase-tools": "^14.27.0",
     "oxlint": "^1.94.0",
     "postcss": "^8.5.34",
     "tailwindcss": "^3.4.19",

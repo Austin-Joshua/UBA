@@ -4,42 +4,38 @@
 **LIVING ROOTS — A Digital Village Canvas**
 Central design tokens live in [`src/design/tokens.ts`](src/design/tokens.ts) and CSS custom properties in [`src/index.css`](src/index.css) with full Light and Forest Night Dark Mode support.
 
-- Forest: `#173F32` · Parchment: `#F5EBD5` · Harvest Gold: `#C69A45` · Terracotta: `#A64B35` · Charcoal: `#26352D`
-- Fonts: `Oswald` (display) + `Inter` (body)
-
 ## Original UBA Intro Architecture (Restored from `ec9c085`)
-The INFINITUS-style split-curtain loader (`IntroCurtain.tsx`) has been **removed** and replaced with the authentic original UBA cinematic golden emblem intro recovered from commit `ec9c085` of `hemalesh88-clever/UBA_RETRO_26`:
-- `src/components/intro/IntroOverlay.tsx` — orchestrator (`UNNAT BHARAT ABHIYAN` / `Living Roots · RIT Chennai`, no audio file)
-- `src/components/intro/GoldenRays.tsx` — radial golden sunburst light burst
-- `src/components/intro/EnergyRing.tsx` — expanding organic golden energy shockwave ring
-- `src/components/intro/ParticleField.tsx` — flowing golden sparkle particle strands & ember dust
-- `src/components/intro/UbaEmblemReveal.tsx` — official circular UBA emblem reveal with golden halo & gleam pass
-- `src/hooks/useIntroLifecycle.ts` — 6-phase lifecycle (`2800ms` total, `650ms` reduced motion), session-guarded to initial `/` entry only with safety deadline
+- `IntroOverlay.tsx`, `GoldenRays.tsx`, `EnergyRing.tsx`, `ParticleField.tsx`, `UbaEmblemReveal.tsx`, `useIntroLifecycle.ts` (no split curtain).
 
-## Routing Architecture (`src/App.tsx`)
-| Route | Access | Service Dependencies |
-| --- | --- | --- |
-| `/` | Public | `ubaConfig.ts`, `InitiativeCarousel`, `VillageAtlasSection`, `GramaVoiceSection` |
-| `/about` | Public | `ubaConfig.ts`, `VillageAtlasSection` |
-| `/events` | Public | `registrationsService.ts` (2–4 member team creation, QR pass generation) |
-| `/team` | Public | `ubaConfig.ts` |
-| `/gallery` | Public | `ubaConfig.ts` |
-| `/contact` | Public | `ubaConfig.ts` |
-| `/admin` | Protected | `registrationsService.ts` (teams overview, KPIs, quick check-in, CSV export, config) |
-| `/admin/scanner` | Protected | `qr-scanner`, `registrationsService.ts` (`verifyAndCheckInTeam`) |
-| `/admin/reports` | Protected | `registrationsService.ts` (live team & member aggregations + CSV exports) |
-| `/admin/settings` | Protected | `registrationsService.ts` (`uba_config/gramathon_27`) |
-| `/admin/profile` | Protected | Firebase Auth session + `ALLOWED_ADMIN_EMAILS` |
+## Hardened Registration & Check-In Architecture (Phase 4)
+Direct client-side Firestore registration writes and non-atomic check-in updates have been replaced by **trusted Firebase Cloud Functions (Admin SDK)** in [`functions/src/index.ts`](functions/src/index.ts):
 
-## Firestore Collections & Permissions (`firestore.rules`)
-- **`gramathon_team_registrations/{docId}`** — create-only public schema validation via `runTransaction` (`teamSize` 2–4, `members.size() == teamSize - 1`, `commitmentAccepted == true`, `checkedIn == false`); `read`, `update`, `delete` restricted strictly to verified emails `austinjoshuamj@gmail.com` and `viswajithrs17@gmail.com`.
-- **`uba_config/{docId}`** — public `read`, admin-only `write`.
-- Consider adding **Firebase App Check** or a trusted server endpoint if public submission spam becomes a concern.
-- Client-side SHA-256 digests are **not** unforgeable digital signatures; QR passes are always checked against the canonical Firestore record.
+### 1. Team Registration (`registerGramathonTeam`)
+- Validates & normalizes all fields server-side (rejects unexpected/privileged fields, enforces 2–4 members, valid email/phone/length limits, supported 8-domain allowlist, intra-team email uniqueness).
+- Runs an atomic Firestore **`runTransaction`**:
+  - Reserves canonical uniqueness locks in `gramathon_email_locks/{eventId}_{emailHash}` for leader + every member.
+  - Reserves `gramathon_team_name_locks/{eventId}_{nameHash}` for team name.
+  - Generates server-side document ID, `teamId` (`GRM27-XXXXXX`), `qrCredentialId` (`CRED-XXXXXXXX`), and `createdAt`.
+  - Issues a **256-bit cryptographically random bearer secret** (`qrSecretToken`, returned once in the Team Pass `v3` payload) and stores **only its SHA-256 digest (`qrTokenHash`)** in Firestore.
 
-## Deploying Firestore Rules (Review First)
+### 2. Atomic Admin Check-In (`checkInGramathonTeam`)
+- Enforces verified Firebase Auth admin allowlist (`austinjoshuamj@gmail.com`, `viswajithrs17@gmail.com`).
+- Executes inside a Firestore **`runTransaction`**: verifies the credential digest in constant time (`crypto.timingSafeEqual`), rejects revoked/invalid/already checked-in passes, and atomically records `checkedIn`, `checkedInAt`, and `checkedInBy`.
+- Retains backwards-compatible verification for legacy `v2` records (`qrHash`).
+
+### 3. Firestore Rules (`firestore.rules`)
+- Default deny.
+- `gramathon_team_registrations`: **admin-only `read` and `delete`; client `create` and `update` denied**.
+- `gramathon_email_locks` & `gramathon_team_name_locks`: **all client access denied** (Admin SDK only).
+- `uba_config`: public `read`, verified allowlisted admin `write`.
+
+## Local Emulator Commands
 ```bash
-firebase login
-firebase use uba-event
-firebase deploy --only firestore:rules,firestore:indexes
+# Install Cloud Functions dependencies & build
+npm --prefix functions install
+npm --prefix functions run build
+
+# Run Firestore rules tests inside the Emulator Suite
+npm install -D @firebase/rules-unit-testing firebase-tools
+npx firebase emulators:exec --only firestore "npx vitest run tests/firestore.rules.test.ts"
 ```

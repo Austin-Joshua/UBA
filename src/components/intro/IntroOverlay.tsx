@@ -100,7 +100,7 @@ export default function IntroOverlay() {
                 className="text-[#FFE5A0]/80 font-medium tracking-[0.18em] uppercase mt-0.5"
                 style={{ fontSize: 'clamp(0.6rem, 1.2vmin, 0.88rem)' }}
               >
-                Living Roots · RIT Chennai
+                Unnat Bharat Abhiyan · RIT Chennai
               </div>
             </motion.div>
           </div>

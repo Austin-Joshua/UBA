@@ -103,7 +103,7 @@ export const UBA_IDENTITY = {
   chapter: 'RIT Chennai Chapter',
   collegeName: 'Rajalakshmi Institute of Technology',
   collegeLocation: 'Poonamallee, Chennai — 600124',
-  tagline: 'Living Roots — A Digital Village Canvas.',
+  tagline: 'Connecting engineering education with rural community development.',
   heroLead:
     'The Unnat Bharat Abhiyan (UBA) chapter at Rajalakshmi Institute of Technology connects student engineering with rural communities through field discovery, collaborative ideation, and real-world implementation.',
   email: 'uba@ritchennai.edu.in',
@@ -401,7 +401,7 @@ export const DEFAULT_GRAMATHON_CONFIG: GramathonEventConfig = {
   name: 'GRAMATHON ’27',
   edition: 'Rural Hackathon',
   tagline: 'From Ground Truth to Real Impact',
-  subtitle: 'Flagship Rural Hackathon · Unnat Bharat Abhiyan, RIT Chennai',
+  subtitle: 'Rural Hackathon · Unnat Bharat Abhiyan, Rajalakshmi Institute of Technology',
   organiser: 'UBA Chapter, Rajalakshmi Institute of Technology',
   association: 'Unnat Bharat Abhiyan',
   description:
@@ -450,7 +450,7 @@ export const UBA_TEAM: UbaTeamMember[] = [
     role: 'Student President',
     group: 'Core Leadership',
     department: 'RIT Chennai',
-    bio: 'Leads chapter vision, inter-department coordination, and flagship initiatives including GRAMATHON ’27.',
+    bio: 'Leads chapter vision, inter-department coordination, and chapter initiatives.',
   },
   {
     id: 'vice-president',

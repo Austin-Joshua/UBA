@@ -57,7 +57,7 @@ export default function BackToTop({
           whileHover={prefersReducedMotion ? undefined : { scale: 1.06 }}
           whileTap={prefersReducedMotion ? undefined : { scale: 0.94 }}
           transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
-          className={`fixed right-4 lg:right-6 z-20 w-12 h-12 rounded-full bg-forest text-cream hover:bg-forest-hover shadow-lg border border-gold/40 flex items-center justify-center transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-cream ${
+          className={`fixed right-4 lg:right-6 z-30 w-12 h-12 rounded-full bg-[#0F3528] text-[#E3BC61] hover:bg-[#092118] hover:border-[#C84B31] shadow-lg border border-[#D4A847]/55 flex items-center justify-center transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4A847] focus-visible:ring-offset-2 focus-visible:ring-offset-cream ${
             hasMobileBottomNav
               ? 'bottom-[calc(6rem+env(safe-area-inset-bottom,0px))] lg:bottom-6'
               : 'bottom-[calc(1.25rem+env(safe-area-inset-bottom,0px))] lg:bottom-6'
